@@ -19,3 +19,33 @@
 
 input.blankInput{line-height:normal;appearance:none;-webkit-appearance:none}
 .examBody textarea.blankInput{min-height:47px;line-height:23px;padding:11px 12px;resize:none;display:block;overflow:hidden;white-space:pre}
+
+.g{background:#fff1dc;color:#945213}
+.filterbar,.bankModes,.listhead{display:flex;align-items:center;margin-top:14px}
+.filterbar input,.filterbar select{min-width:0;background:#fff;border:1px solid #d9e7e5;border-radius:14px;padding:11px 10px;color:#173933;font:inherit;font-size:16px;height:46px}
+.filterbar input{flex:1;width:0}
+.filterbar select{margin-left:8px;max-width:43%;font-size:14px}
+.bankModes{background:#e8f0ee;padding:4px;border-radius:15px}
+.bankModes button{flex:1;font-size:14px;padding:10px 0;color:#536961;border-radius:12px;min-height:40px}
+.bankModes .chosen{background:white;color:#006d60;box-shadow:0 1px 4px #18473d19;font-weight:700}
+.listhead{margin-bottom:12px;min-height:42px}
+.listhead b{font-size:15px}.listhead button{font-size:14px}
+.noMatch{padding:20px 14px;font-size:14px;text-align:center}
+.sprintIntro{background:#123f3a;color:#fff;padding:19px 18px;border-radius:21px;margin-top:18px;text-align:left}
+.sprintIntro p{color:#d5ebe5;font-size:13px;line-height:1.7;margin:7px 0 0}
+.sprintIntro h2{font-size:20px;letter-spacing:.3px}
+.sprintIntro .link{color:#f8dca0;flex-shrink:0}
+.sprint{border:1px solid #cfe9e2}
+.sprint .tagline{background:#e0f4ec;letter-spacing:.3px;border-radius:8px;padding:5px 9px}
+.paperCard .focus{color:#157666;font-size:13px;font-weight:600}
+.paperCard h2{line-height:1.5}
+#bankList .row h3,.word strong,.question .big,.examPage h2{overflow-wrap:anywhere}
+.question .big{font-size:clamp(22px,7vw,32px)}
+.redoWrap{padding:12px 0 60px}
+.redoWrap .passage{padding:16px}
+.redoWrap .option{font-size:16px}
+.redoWrap .action{padding:12px 0}
+.redoWrap textarea{min-height:52px}
+.redoWrap .feedback{line-height:1.7}
+@media(max-width:365px){.sprintIntro h2{font-size:17px}.paperCard h2{font-size:18px}.filterbar input{font-size:14px}.bankModes button{font-size:13px}.word strong{font-size:19px}}
+@media(min-width:700px){.examHub .bankModes{max-width:570px;width:100%;margin:0 auto 18px}.examHub .sprintIntro{padding:22px 24px}.examHub .paperCard{margin:0 0 18px}.examPage.redo{max-width:760px}.word strong{font-size:clamp(19px,2.7vw,27px)}}

@@ -10,19 +10,23 @@ function leaveDesk(){
  desk='';session=null;render()
 }
 function shortcuts(){
- return '<div class="shortcuts white">'+[['archive','book','历年真题'],['hub','test','整卷模考'],['editor','v','AI 批改']].map(([a,i,t])=>button('x'+a,icon(i,19)+t)).join('')+'</div>'
+ return '<div class="shortcuts white">'+[['archive','book','历年真题'],['hub','test','模考押题'],['editor','v','AI 批改']].map(([a,i,t])=>button('x'+a,icon(i,19)+t)).join('')+'</div>'
 }
 function hub(){
  let history=data.papers||{};
  return topName('考试练习',next('xguide','使用说明'))+
  '<div class="portal">'+button('xarchive',art('r')+'<h3>历年真题</h3><p>19 套 · 按年月查找</p>','r')+button('xeditor',art('w')+'<h3>AI 作文批改</h3><p>离线逐句修改</p>','w')+'</div>'+
- sub('完整模拟试卷','<small>原创笔试 · 每套 100 分钟</small>')+exams.map((t,i)=>{
+ '<section class="sprintIntro"><div class="between"><h2>考前押题 · 4 套</h2>'+button('xfilter:forecast','只看押题'+icon('arr',16),'link')+'</div><p>数字生活、绿色城市、职场学习、社区文化。按常见话题原创，训练解题方法，不承诺命中。</p></section>'+
+ sub('完整模拟试卷','<small>每套 100 分钟</small>')+
+ '<div class="bankModes">'+[['all','全部'],['forecast','押题'],['active','进行中'],['done','已交卷']].map(([id,label])=>button('xfilter:'+id,label,examFilter===id?'chosen':'')).join('')+'</div>'+
+ ([2,3,4,5,0,1].map(i=>{let t=exams[i];
   let s=history[i],done=s&&s.submitted,late=s&&s.deadline<=Date.now(),prev=data.records&&data.records[i];
-  return '<div class="white paperCard"><div class="between"><span class="tagline">MOCK '+pad(i+1)+'</span><small>'+(done?'已交卷':late?'已到时':s?'进行中':'未开始')+'</small></div><h2>'+t.title+'</h2><p>听力 25 题　阅读 30 题　图表作文 1 篇</p>'+
+  if((examFilter==='forecast'&&!t.forecast)||(examFilter==='active'&&(!s||done||late))||(examFilter==='done'&&!(done||late)))return '';
+  return '<div class="white paperCard '+(t.forecast?'sprint':'')+'"><div class="between"><span class="tagline">'+paperName(i)+'</span><small>'+(done?'已交卷':late?'已到时':s?'进行中':'未开始')+'</small></div><h2>'+t.title+'</h2>'+(t.forecast?'<p class="focus">'+t.forecast+'</p>':'')+'<p>听力 25 题　阅读 30 题　图表作文 1 篇</p>'+
    (s?bar(completedCount(s),56)+'<small>'+(done?'客观题答对 '+countCorrect(i,s)+'/55':'已作答 '+completedCount(s)+'/56')+'</small>':'')+
    button('xopen:'+i,(done||late?'查看成绩与解析':s?'继续考试':'开始模考')+icon('arr',18),'primary full')+
    (prev&&prev.length?'<details><summary>历史成绩 · '+prev.length+' 次</summary>'+prev.slice().reverse().map(x=>'<p>'+enc(x.date)+'　听力 '+x.l+'/25　阅读 '+x.r+'/30</p>').join('')+'</details>':'')+'</div>'
- }).join('')+'<p class="note">模考采用手机练习方式，可在各部分之间跳转。分数仅供复习参考。口语请在首页单独练习。</p>'
+ }).join('')||'<div class="white noMatch">这里暂时没有试卷。'+button('xfilter:all','查看全部','link')+'</div>')+'<p class="note">模考采用手机练习方式，可在各部分之间跳转。分数仅供复习参考。口语请在首页单独练习。</p>'
 }
 const getPaper=()=>exams[paperIndex];
 const completedCount=s=>Object.values(s.picks).filter(x=>x.trim()).length+(s.text.trim()?1:0);
@@ -32,7 +36,7 @@ const countCorrect=(index,s,lo=0,hi=55)=>exams[index].questions.slice(lo,hi).fil
 function openPaper(i){
  const s=(data.papers||{})[i];paperIndex=i;
  if(s){session=s;if(s.submitted)return summary();if(Date.now()>=s.deadline)return handIn();return showGroup(s.group)}
- sheet('模拟卷 '+pad(i+1)+' · 笔试','<p>共 56 题，限时 100 分钟。建议听力用 25 分钟、阅读用 50 分钟，留 25 分钟写作。播放依赖系统英语语音，请先试听。</p>'+small('try','sound','试听英语')+'<p>开始后按实际时间倒计时，退出仍计时，答案自动保存。到时锁定答卷，重新进入也能看结果。作文在交卷后单独批改。</p>'+button('xbegin:'+i,'开始计时','primary full'))
+ sheet(paperName(i)+' · 笔试','<p>共 56 题，限时 100 分钟。建议听力用 25 分钟、阅读用 50 分钟，留 25 分钟写作。播放依赖系统英语语音，请先试听。</p>'+small('try','sound','试听英语')+'<p>开始后按实际时间倒计时，退出仍计时，答案自动保存。到时锁定答卷，重新进入也能看结果。作文在交卷后单独批改。</p>'+button('xbegin:'+i,'开始计时','primary full'))
 }
 function beginPaper(i){
  data.papers=data.papers||{};
@@ -80,7 +84,7 @@ function showGroup(n,goTo){
  clearInterval(tHandle);stopSpeech();
  let t=getPaper(),g=t.groups[n],essay=t.essay;
  session.group=n;save();
- let header='<div class="examHeader">'+button('back',icon('left'),'round','返回')+'<strong>模拟卷 '+pad(paperIndex+1)+'</strong><div class="grow"></div>'+icon('clock',16)+'<b id="clock"></b></div>';
+ let header='<div class="examHeader">'+button('back',icon('left'),'round','返回')+'<strong>'+paperName(paperIndex)+'</strong><div class="grow"></div>'+icon('clock',16)+'<b id="clock"></b></div>';
  let footer='<div class="examFooter">'+button('xprev',icon('left',16)+'上一组','','',n===0)+button('xgrid',icon('test',18)+'答题卡 <span id="solved"></span>','link')+button(n===11?'xsubmit':'xnext',n===11?'交卷':'下一组'+icon('right',16),'primary compact')+'</div>';
  let main;
  if(g){
@@ -126,7 +130,8 @@ function handIn(){
  save();summary()
 }
 function summary(){
- clearInterval(tHandle);stopSpeech();
+ stopSpeech();
+ clearInterval(tHandle);
  let t=getPaper(),l=countCorrect(paperIndex,session,0,25),r=countCorrect(paperIndex,session,25,55);
  let rows=t.groups.map((g,k)=>{
   let qs=t.questions.slice(g.start,g.start+g.count);
@@ -137,12 +142,49 @@ function summary(){
     return '<article class="explain '+(ok?'pass':'')+'"><p><b class="'+(ok?'ok':'bad')+'">'+(n+1)+'</b> '+enc(q.prompt)+'</p><p>作答　'+enc(v||'未作答')+'<br>答案　'+enc(q.answer)+'</p><small>'+enc(q.why)+'</small></article>'
    }).join('')+'</details>'
  }).join('');
- workPage('summary',head('模拟卷 '+pad(paperIndex+1)+' · 复盘')+
+ workPage('summary',head(paperName(paperIndex)+' · 复盘')+
  '<div class="results white"><h3>'+(session.submitted===session.deadline?'时间到，已交卷':'客观题答对')+'</h3><div class="count">'+(l+r)+' <small>/ 55</small></div><p>听力 '+l+'/25　阅读 '+r+'/30　写作 '+wordCount(session.text)+' 词</p><small>用时 '+Math.ceil((session.submitted-session.start)/60000)+' 分钟'+(Object.keys(session.revealed).length?' · 使用过听力原文辅助':'')+' · 正确数不折算官方分数</small>'+button('xeditmock','AI 作文批改'+icon('arr',18),'primary full')+'</div>'+
- '<details class="white solution"><summary>查看交卷原文与参考范文</summary>'+chartHTML(t.essay)+'<p>'+enc(t.essay.prompt)+'</p><h3>交卷原文</h3><p>'+enc(session.text||'未作答')+'</p><h3>参考范文</h3><p>'+enc(t.essay.model)+'</p></details>'+sub('逐题解析')+rows+button('xagain','再做一遍','small full'))
+ '<details class="white solution"><summary>查看交卷原文与参考范文</summary>'+chartHTML(t.essay)+'<p>'+enc(t.essay.prompt)+'</p><h3>交卷原文</h3><p>'+enc(session.text||'未作答')+'</p><h3>参考范文</h3><p>'+enc(t.essay.model)+'</p></details>'+(l+r<55?button('xredo','错题重练 · '+(55-l-r)+' 题（含未答）','primary full'):'')+sub('逐题解析')+rows+button('xagain','再做一遍','small full'))
 }
+// Review only. Keep the submitted answers, deadline and first score intact.
+let redo=null;
+const paperName=i=>exams[i].forecast?'押题卷 '+pad(i-1):'模拟卷 '+pad(i+1);
+function startRedo(){
+ const ids=getPaper().questions.map((q,i)=>isRight(q,session.picks[i])?-1:i).filter(i=>i>=0);
+ if(!ids.length)return;
+ redo={ids,pos:0,correct:0,locked:false};showRedo()
+}
+function showRedo(){
+ stopSpeech();
+ const {ids,pos,correct}=redo;
+ if(pos===ids.length){
+   workPage('redo',head('重练完成')+'<div class="white results"><h2>本次答对 '+correct+' / '+ids.length+'</h2><p>原卷答案和成绩保持不变。</p>'+button('xreturn','返回复盘','primary full')+'</div>');return
+ }
+ const i=ids[pos],q=getPaper().questions[i],g=getPaper().groups[q.group];
+ redo.locked=false;
+ const material=q.group<6?small('xhear:'+q.group,'play','听材料')+small('silence','stop','停止')+'<details><summary>查看原文</summary><p class="passage">'+enc(g.text)+'</p></details>':'<p class="white passage">'+enc(g.text)+'</p>';
+ const choices=q.options?q.options.map((o,j)=>button('xredoPick:'+j,letters[j]+'. '+enc(o),'option')).join(''):
+ '<textarea id="redoText" lang="en" rows="1" maxlength="30" placeholder="一个英文单词或数字" aria-label="填空答案"></textarea>'+button('xredoCheck','核对答案','primary full');
+ workPage('redo',head('错题重练 · '+(pos+1)+' / '+ids.length)+bar(pos,ids.length)+'<div class="redoWrap"><div class="eyebrow">'+g.part+' · 原卷第 '+(i+1)+' 题</div>'+material+'<div class="prompt">'+enc(q.prompt)+'</div><div id="redoOptions">'+choices+'</div><div id="redoResult"></div></div>');
+}
+function gradeRedo(n){
+ if(!redo||redo.locked||desk!=='redo')return;
+ const i=redo.ids[redo.pos],q=getPaper().questions[i],v=q.options?q.options[+n]:$('redoText').value.trim();
+ if(!v)return toast('请先作答');
+ const ok=isRight(q,v);redo.locked=true;redo.correct+=Number(ok);
+ stopSpeech();
+ $('redoOptions').innerHTML='<p class="note">本次作答　'+enc(v)+'</p>';
+ $('redoResult').innerHTML='<div class="feedback '+(ok?'':'miss')+'"><h3>'+(ok?'回答正确':'再看解析')+'</h3><p>正确答案　'+enc(q.answer)+'</p><p>'+enc(q.why)+'</p></div>'+button('xredoNext',redo.pos+1===redo.ids.length?'查看重练结果':'下一题','primary full');
+ $('redoResult').scrollIntoView({block:'nearest'})
+}
+
 function examAction(a,id){
  if(expired())return handIn();
+ if(a==='xfilter'){examFilter=id;render(false);return}
+ if(a==='xredo')return startRedo();
+ if(a==='xreturn'){redo=null;return summary()}
+ if(a==='xredoPick'||a==='xredoCheck')return gradeRedo(id);
+ if(a==='xredoNext'&&redo&&redo.locked){redo.locked=false;redo.pos++;return showRedo()}
  if(a==='xhub')return act('tab','4');
  if(a==='xguide')return sheet('使用说明','<p>历年真题来自南京大学网站公开资料。历史题型可能与现行大纲不同。原站提供的试卷和音频不随安装包分发。</p><p>原创模考练习听力、阅读与图表作文。手机练习允许重听，显示原文会留下辅助标记。AI 建议仅供改稿，不代表考试成绩。</p>');
  if(a==='xarchive'||a.startsWith('xa-'))return archiveAction(a,id);
@@ -193,6 +235,7 @@ document.addEventListener('change',e=>{
  if(g.part==='阅读 C')document.querySelector('.examBody>.passage').outerHTML=groupPassage(g)
 });
 function deskBack(){
+ if(desk==='redo'){redo=null;return summary()}
  if(expired())return handIn();
  if(desk==='archiveSheet'){closeArchive();return archiveList()}
  if(desk==='editor'&&session){cancelAI();return summary()}

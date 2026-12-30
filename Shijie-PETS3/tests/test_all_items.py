@@ -51,4 +51,4 @@ with sync_playwright() as pw:
  return {choices,written,speech,placement}
  }''')
  print(results)
- assert results==dict(choices=480,written=9,speech=12,placement=8)
+ assert results==dict(choices=2112,written=21,speech=48,placement=8)
