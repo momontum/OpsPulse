@@ -1,0 +1,104 @@
+.studyTools, .focusRow, .resultRow, .resumePaper, .skillRow, .lineNav, .studyAudio {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.studyTools {
+  justify-content: space-between;
+  margin: 9px 0 0;
+}
+.studyTools + .sub, .resumePaper + .sub {margin-top: 12px}
+.studyTools button {min-height: 38px; gap: 5px}
+.studyTools button:first-child {color: #43615d}
+.resumePaper {
+  padding: 13px 12px;
+  background: #fff0dc;
+  border-radius: 14px;
+  color: #884318;
+  font-size: 13px;
+  text-align: left;
+  margin-top: 6px;
+}
+#examDate {
+  width: 100%;
+  min-height: 48px;
+  font-size: 17px;
+  padding: 10px 14px;
+  color: var(--ink);
+  background: var(--bg);
+  border-radius: 12px;
+  border: 1px solid #bfdbd4;
+}
+#dateError {font-size: 14px; color: #9b4327; margin-top: 6px}
+.weekView {padding: 17px 16px 12px}
+.weekView>small {display: block; font-size: 12px; margin-top: 14px}
+.activityBars {display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); margin-top: 12px}
+.activityBars>div {text-align: center}
+.activityBars strong {font-size: 13px; font-variant-numeric: tabular-nums}
+.activityTrack {
+  position: relative;
+  height: 56px;
+  width: 40%;
+  max-width: 23px;
+  border-radius: 6px;
+  margin: 4px auto;
+  background: #eef4f2;
+  overflow: hidden;
+}
+.activityTrack i {position: absolute; inset: auto 0 0; bottom: 0; left: 0; width: 100%; background: #42ad97; border-radius: 6px}
+.activityBars>div:last-child .activityTrack i {background: var(--jade)}
+.activityBars>div:last-child small {color: var(--jade); font-weight: bold}
+.focusRow, .resultRow, .skillRow {
+  padding: 15px;
+  text-align: left;
+  justify-content: space-between;
+  min-height: 52px;
+}
+.focusRow+.focusRow, .resultRow+.resultRow, .skillRow+.skillRow, .paperReview .resultRow {border-top: 1px solid var(--line)}
+.focusRow b, .resultRow strong, .focusCTA, .skillAction {font-size: 13px; color: var(--jade)}
+.focusName {font-weight: 700; margin-right: 8px}
+.focusRow .bar {margin-top: 7px}
+.focusCTA {margin-left: 9px}
+.resultRow small {font-size: 12px}
+.resultRow .grow b {font-size: 14px; margin-right: 4px}
+.resultRow strong {font-size: 17px}
+.resultRow svg {color: var(--jade)}
+.moreScores {padding: 14px 16px; border-top: 1px solid var(--line)}
+.paperReview {margin-bottom: 14px}
+.paperReview summary {padding: 16px; font-size: 15px}
+.paperReview summary span {float: right; font-weight: 500; font-size: 13px; margin-top: 2px}
+.paperReview .grow small {display: block; margin-top: 4px}
+.paperReview .resultRow>span {color: var(--jade); font-size: 13px}
+.skillRow {padding: 10px 14px; font-size: 14px}
+.skillRow .bar {margin: 0 5px}
+.skillRow>span {text-align: right; font-variant-numeric: tabular-nums; width: 42px}
+.skillRow .skillAction {width: 64px}
+.skillRow:disabled .skillAction {color: var(--muted)}
+.corrected {margin: 16px 1px 5px; font-size: 14px}
+.correctNext {margin-top: 10px; min-height: 44px}
+.studyAudio {gap: 8px; flex-wrap: wrap}
+.studyAudio .small {padding: 10px}
+.studyAudio .round {color: var(--jade); background: #f8fcfa}
+.solution .studyAudio {margin-top: 12px}
+.dissect {margin-left: auto}
+.audio>.dissect {float: right; margin-top: 7px}
+.audio #transcript {min-height: 30px}
+.audio #transcript .passage {clear: both; padding-top: 5px}
+.dictation .bar {margin-top: 14px}
+.dictation .studyAudio {margin: 18px 0 14px}
+#heard {font-size: 17px; min-height: 115px; width: 100%; background: var(--bg); padding: 12px; border-radius: 12px; margin-bottom: 7px}
+.heardResult {background: var(--pale); border-radius: 12px; padding: 12px 14px; margin-top: 15px}
+.heardResult p[lang] {font-size: 17px; font-weight: 600; color: var(--ink)}
+.heardResult b {color: var(--jade); font-size: 13px}
+.lineNav {justify-content: space-between; border-top: 1px solid var(--line); margin-top: 16px; padding-top: 14px}
+.lineNav button:disabled {opacity: .52}
+.legacy .studyAudio button {margin-right: 6px}
+@media(max-width: 370px) {
+  .activityBars small {font-size: 11px}
+  .focusRow, .resultRow, .skillRow {padding-left: 10px; padding-right: 10px}
+  .focusName, .focusCTA {margin: 0 3px}
+  .studyTools button, .skillRow {font-size: 13px}
+  .studyAudio {gap: 4px}
+  .studyAudio .small {padding: 9px 8px; font-size: 13px}
+  .studyAudio .dissect {width: 100%}
+}

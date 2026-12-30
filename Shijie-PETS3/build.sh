@@ -34,5 +34,5 @@ java -m jdk.compiler/com.sun.tools.javac.Main -encoding UTF-8 -source 8 -target 
 if [ ! -f "$O/test.p12" ]; then
  keytool -genkeypair -alias pets -dname "CN=Shijie Practice Local Test" -keystore "$O/test.p12" -keyalg RSA -keysize 3072 -validity 7000 -storepass android -keypass android
 fi
-"$B/apksigner" sign --ks "$O/test.p12" --ks-pass pass:android --out "$O/Shijie-PETS3-1.2.0.apk" "$O/aligned.apk"
-"$B/apksigner" verify --verbose "$O/Shijie-PETS3-1.2.0.apk"
+"$B/apksigner" sign --ks "$O/test.p12" --ks-pass pass:android --out "$O/Shijie-PETS3-1.3.0.apk" "$O/aligned.apk"
+"$B/apksigner" verify --verbose "$O/Shijie-PETS3-1.3.0.apk"
