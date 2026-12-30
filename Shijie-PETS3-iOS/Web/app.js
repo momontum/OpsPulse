@@ -50,7 +50,7 @@ function bottom(){
 function topName(a,b){return '<div class="between title"><h1>'+a+'</h1>'+b+'</div>'}
 const sub=(t,right='')=>'<div class="between sub"><h2>'+t+'</h2>'+right+'</div>';
 function fav(id){return button('fav:'+id,icon('star',21,!!data.fav[id]),'round fav '+(data.fav[id]?'marked':''),data.fav[id]?'取消收藏':'收藏')}
-function wordOfDay(){let ds=day().split('-').map(Number);return items(level,'v')[Math.floor(Date.UTC(ds[0],ds[1]-1,ds[2])/86400000)%24]}
+function wordOfDay(){let ds=day().split('-').map(Number);return items(level,'v')[Math.floor(Date.UTC(ds[0],ds[1]-1,ds[2])/86400000)%items(level,'v').length]}
 function home(){
  let p=plan(),i=p.answers.length,n=p.ids.length,completed=i===n,q=wordOfDay();
  let progress=Object.keys(data.history).length+(data.history[day()]?0:1);
@@ -58,22 +58,50 @@ function home(){
  '<section class="hero"><div class="eyebrow">DAY '+String(progress).padStart(2,'0')+button('path',paths[data.style]+icon('down',13),'path')+'</div><h1>'+(completed?'今日已完成':'今日学习计划')+'</h1><p>'+(data.style===0?labels[level]:data.style===1?'听力优先 · 跟读复述':'短文精读 · 读写结合')+'</p><div class="progress">'+bar(i,n)+'<span>'+i+' / '+n+' 题</span></div>'+button('daily',(completed?'查看结果':i?'继续学习':'开始学习')+icon('arr',19),'primary')+'</section>'+
  shortcuts()+sub('专项训练',button('intro',icon('test',17)+'水平测试'+icon('right',15),'link'))+
  '<div class="tiles">'+['l','r','w','s'].map((t,j)=>button('cat:'+t,'<div><h3>'+names[t]+'</h3><p>'+[['慢速听辨','短句精读','句型仿写','开口跟读'],['抓取细节','语篇理解','实用邮件','情景对话'],['听懂言外之意','逻辑推断','观点论证','连续表达']][level][j]+'</p></div>'+art(t),'tile '+t)).join('')+'</div>'+
- sub('每日一词',next('cat:v','词汇练习'))+'<article class="word white"><div class="between"><div class="flex"><strong>'+q.word+'</strong>'+button('speak:'+q.id,icon('sound',20),'sound round','单词发音')+'</div>'+fav(q.id)+'</div><p><em>'+q.pos+'</em> '+q.zh+'</p><p class="english">'+enc(q.ex)+'</p><details><summary>查看译文</summary><p>'+q.cn+'</p></details></article>';
+ sub('每日一词',next('cat:v','词汇练习'))+'<article class="word white"><div class="between"><div class="flex"><strong>'+q.word+'</strong>'+button('speak:'+q.id,icon('sound',20),'sound round','单词发音')+'</div>'+fav(q.id)+'</div><p><em>'+q.pos+'</em> '+q.zh+'</p><p class="english">'+enc(q.ex)+'</p>'+(q.topic?'<small>'+q.topic+' · '+button('readWord:'+q.id,'听例句','link')+'</small>':'<details><summary>查看译文</summary><p>'+q.cn+'</p></details>')+'</article>';
 }
 function library(){return topName('分级题库',next('levels','分级说明'))+levelSwitch()+
  '<div class="panel callout"><div class="between"><h2>'+icon('clock')+'限时挑战</h2>'+small('timed','play','开始')+'</div><p>8 分钟 · 10 题 · 交卷后看解析</p><p>本档最高成绩 '+(data.best[level]==null?'暂无记录':data.best[level]+' / 10')+'</p></div>'+
- sub('专项练习','<small>当前为'+levels[level]+'</small>')+'<div class="white rows">'+['v','l','r','w','s'].map(t=>{
+ sub('专项练习','<small>'+levels[level]+' · '+items(level).length+' 项</small>')+'<div class="white rows">'+['v','g','l','r','w','s'].map(t=>{
   let a=items(level,t),n=a.filter(done).length;
-  return button('cat:'+t,'<div class="thumb '+t+'">'+art(t)+'</div><div class="grow"><div class="between"><h3>'+names[t]+'</h3><small>'+n+' / '+a.length+'</small></div>'+bar(n,a.length)+'</div>'+icon('right',16),'row')
- }).join('')+'</div><p class="note">进度按已答对的客观题、已自查的写作和口语任务统计。</p>'}
+  return button('cat:'+t,'<div class="thumb '+t+'">'+art(t==='g'?'w':t)+'</div><div class="grow"><div class="between"><h3>'+names[t]+'</h3><small>'+n+' / '+a.length+'</small></div>'+bar(n,a.length)+'</div>'+icon('right',16),'row')
+ }).join('')+'</div><p class="note">三档共 597 项专项练习，另有 8 道摸底题。进入专项可按主题、未练、错题或收藏筛选。</p>'}
 function row(q,i){
  let s=score(q),text=q.type==='v'?(q.level?q.prompt:q.ex):q.prompt;
  return button('single:'+q.id,'<span class="num '+(s.wrong?'bad':done(q)?'ok':'')+'">'+(s.wrong?'!':done(q)?icon('tick',17):String(i+1).padStart(2,0))+'</span><div class="grow"><h3>'+(route?'':levels[q.level]+' · ')+enc(q.title)+(data.fav[q.id]?' <span class="marked">★</span>':'')+'</h3><small class="cut">'+(q.type==='w'&&data.drafts[q.id]?'草稿 · ':'')+enc(text)+'</small></div>'+icon('right',16),'row')
 }
-function category(t){
- let a=items(level,t),practice='vlr'.includes(t);
- return head(names[t])+'<div class="panel '+t+'"><div class="between"><div><h2>'+levels[level]+' · '+a.length+(t==='v'?' 词':' 题')+'</h2><p>已'+(practice?'答对':'自查')+' '+a.filter(done).length+' 项</p></div>'+art(t)+'</div>'+(practice?button('batch:'+t,'开始一组练习（'+Math.min(a.length,6)+' 题）'+icon('arr',18),'primary full'):'')+'</div>'+sub(practice?'全部练习':'选择话题')+'<div class="white rows">'+a.map(row).join('')+'</div>';
+let bankTopic='',bankMode='all',bankQuery='';
+function resetFilters(){bankTopic=bankQuery='';bankMode='all'}
+function filtered(){
+ const term=bankQuery.trim().toLowerCase();
+ return items(level,route).filter(q=>(!bankTopic||q.topic===bankTopic)
+   &&(bankMode==='all'||(bankMode==='new'?!score(q).attempts&&!done(q):bankMode==='wrong'?score(q).wrong:data.fav[q.id]))
+   &&(!term||[q.title,q.zh,q.prompt,q.topic,q.ex,q.passage].join(' ').toLowerCase().includes(term)));
 }
+function filteredList(){
+ const list=filtered(),n=Math.min(list.length,6);
+ return '<div class="between listhead"><b>匹配 '+list.length+' 项</b>'+
+ (list.length&&list[0].options?button('batch:'+route,'随机练 '+n+' 题'+icon('arr',16),'primary compact'):'')+
+ '</div>'+(list.length?'<div class="white rows">'+list.map(row).join('')+'</div>':
+ '<div class="white noMatch">当前条件下没有练习。'+button('resetFilters','查看全部','link')+'</div>');
+}
+function category(t){
+ const list=items(level,t),a=list.filter(q=>q.options).length;
+ const ts=topics.filter(tag=>list.some(q=>q.topic===tag));
+ const modes={all:'全部',new:'未练',wrong:'错题',star:'收藏'};
+ return head(names[t])+'<div class="panel '+t+'"><div class="between"><div><h2>'+levels[level]+' · '+list.length+(t==='v'?' 词':' 题')+'</h2><p>已'+(a?'答对':'自查')+' '+list.filter(done).length+' 项</p></div>'+art(t==='g'?'w':t)+'</div></div>'+
+ '<div class="filterbar"><input id="findItem" type="search" autocomplete="off" placeholder="搜索中英文或考点" aria-label="搜索题库" value="'+enc(bankQuery)+'">'+
+ (ts.length?'<select id="topicPick" aria-label="筛选主题"><option value="">全部主题</option>'+ts.map(topic=>'<option '+(bankTopic===topic?'selected':'')+'>'+topic+'</option>').join('')+'</select>':'')+'</div>'+
+ '<div class="bankModes">'+Object.keys(modes).filter(x=>a||x!=='wrong').map(x=>button('filterMode:'+x,modes[x],bankMode===x?'chosen':'')).join('')+'</div><section id="bankList">'+filteredList()+'</section>';
+}
+document.addEventListener('input',e=>{
+ if(e.target.id!=='findItem')return;
+ bankQuery=e.target.value;$('bankList').innerHTML=filteredList()
+});
+document.addEventListener('change',e=>{
+ if(e.target.id!=='topicPick')return;
+ bankTopic=e.target.value;$('bankList').innerHTML=filteredList()
+});
 function reviews(){
  let keys=['wrong','due','fav'],a=reviewQs(review),i=keys.indexOf(review);
  return topName('复习本',next('rule','复习规则'))+'<div class="levels review">'+keys.map((k,j)=>button('review:'+k,['错题','待复习','收藏'][j]+' '+reviewQs(k).length,k===review?'active':'')).join('')+'</div>'+
@@ -98,7 +126,7 @@ function info(a){
  const tips={
  intro:['水平测试','用 8 道词汇、语法和阅读题估计学习起点，不代表正式考试成绩。答对 0–3 题推荐初级，4–6 题中级，7–8 题高级。'+(data.place?'<br><br>上次答对 '+data.place.n+' 题，推荐'+levels[data.place.level]+'。':'')],
  rule:['复习规则','错题会保留到重新答对。答对后依次间隔 1、3、7、14 天复习，以后每隔 14 天再练。答错后重新开始。各档练习集中在同一本复习本里。<br><br>收藏独立保留，可随时点星星取消。水平测试单独统计。'],
- about:['拾阶英语 · iOS 1.1.1','面向全国英语等级考试三级（PETS-3）的独立学习工具。三档代表学习起点，目标均为三级。提供分级训练、原创模考与南京大学网站历年真题入口。<br><br>练习记录和草稿仅保存在此设备，卸载或清除应用数据后会丢失。真题 PDF 按需联网读取。英文作文在设备本地检查，本版面向个人学习。详见 AI 作文批改中的模型说明。'],
+ about:['拾阶英语 · iOS 1.2.0','面向全国英语等级考试三级（PETS-3）的独立学习工具。三档代表学习起点，目标均为三级。提供分级训练、原创模考与南京大学网站历年真题入口。<br><br>练习记录和草稿仅保存在此设备，卸载或清除应用数据后会丢失。真题 PDF 按需联网读取。英文作文在设备本地检查，本版面向个人学习。详见 AI 作文批改中的模型说明。'],
  voice:['发音与录音','朗读使用系统英语语音。如需更换语音，可在“设置”的“辅助功能”中检查朗读与英语语音选项。没有英语语音时，可展开听力原文练习。<br><br>麦克风仅用于主动录音。每次最多录 2 分钟，离开当前口语题或重录会清除上次录音。也可只用计时练习。'],
  timed:['限时挑战','当前为'+levels[level]+'。随机抽取 3 道词汇、3 道听力与 4 道阅读题，限时 8 分钟。提交单题后不能修改。时间到自动交卷，未答题按未得分处理。<br><br>这是自测短练习，分数仅用于跟踪进步。']
  };
@@ -156,7 +184,7 @@ function playback(q){
  return '<div class="audio"><div class="flex">'+button('listen',icon('play',18)+'播放听力','primary compact')+button('silence',icon('stop',16),'round','停止播放')+'<div class="grow"></div>'+button('speed',rate+'×','speed','切换语速')+'</div><details id="transcript"><summary>查看听力原文</summary><p class="passage">'+enc(q.passage)+'</p></details></div>'
 }
 function renderChoice(q){
- const isV=q.type==='v',title=({v:q.level?'选择最合适的词填空':'选择单词的含义',l:q.level===2?'听短文，选择最佳答案':q.title,r:q.title,p:'选择最佳答案'})[q.type];
+ const isV=q.type==='v',title=({v:q.level?'选择最合适的词填空':'选择单词的含义',l:q.level===2?'听短文，选择最佳答案':q.title,r:q.title,g:'选择正确的语法形式',p:'选择最佳答案'})[q.type];
  $('question').classList.toggle('readQuestion',q.type==='r');
  $('question').innerHTML='<h3>'+title+'</h3>'+(q.type==='l'?playback(q):q.type==='r'?'<div class="passage white">'+enc(q.passage)+'</div>':'')+
  '<div class="response"><div class="prompt '+(isV&&!q.level?'big':'')+'">'+enc(q.prompt)+(isV&&(!q.level||!quiz()&&lastChoice!=null)?button('speak:'+q.id,icon('sound',22),'round sound','单词发音'):'')+'</div>'+hint(q)+'<div id="options"></div><div id="feedback"></div><div id="actions"></div></div>';
@@ -239,12 +267,15 @@ function act(a,id){
   return
  }
  if(a==='finish'){cleanup();render();return}
- if(a==='tab'){tab=+id;route='';stopSpeech();render();return}
+ if(a==='tab'){if(+id!==4)examFilter='all';tab=+id;route='';stopSpeech();render();return}
  if(a==='level'||a==='apply'){if(run)cleanup();if(a==='apply'){tab=0;route=''}level=data.level=+id;save();render();return}
  if(a==='style'){data.style=+id;save();render();return}
  if(a==='goalset'){data.size=+id;for(let k of Object.keys(data.plans))if(!data.plans[k].answers.length)delete data.plans[k];save();render();toast('每日题量已更新');return}
  if(a==='review'){review=id;render();return}
- if(a==='cat'){route=id;render();return}
+ if(a==='filterMode'){bankMode=id;render(false);return}
+ if(a==='resetFilters'){resetFilters();render();return}
+ if(a==='readWord')return say(bank[id].ex,.9);
+ if(a==='cat'){resetFilters();route=id;render();return}
  if(a==='fav'){
   if(!bank[id])return;
   if(data.fav[id])delete data.fav[id];else data.fav[id]=Date.now();
@@ -252,10 +283,10 @@ function act(a,id){
  }
  if(a==='startp')return start('test',items(-1));
  if(a==='startt')return start('timed',shuffle(['v','l','r'].map((t,i)=>shuffle(items(level,t)).slice(0,[3,3,4][i])).reduce((a,b)=>a.concat(b),[])));
- if(a==='extra'){cleanup();route=id;render();return}
+ if(a==='extra'){resetFilters();cleanup();route=id;render();return}
  if(a==='daily')return start('daily');
  if(a==='single')return start('single',[bank[id]]);
- if(a==='batch')return start('batch',shuffle(items(level,id)).sort((x,y)=>Number(done(x))-Number(done(y))).slice(0,6));
+ if(a==='batch')return start('batch',shuffle(filtered()).sort((x,y)=>Number(done(x))-Number(done(y))).slice(0,6));
  if(a==='batchReview')return start('review',reviewQs(review).filter(q=>q.options).slice(0,10));
  if(a==='retry'&&run)return start('review',run.ids.map(k=>bank[k]).filter((q,i)=>run.answers[i]!==q.answer));
  if(a==='try')return say('Welcome to your English practice. Let’s get started.');

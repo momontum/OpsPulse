@@ -23,7 +23,7 @@ with sync_playwright() as pw:
  e=p.evaluate
  p.goto(url)
  click('xhub');check('完整模拟试卷');capture('hub');fits()
- for idx in range(2):
+ for idx in range(6):
   click('xopen:'+str(idx));click('xbegin:'+str(idx));fits()
   assert e('session.deadline-session.start')==6000000
   assert e('getPaper().questions.length===55 && getPaper().groups.length===11')

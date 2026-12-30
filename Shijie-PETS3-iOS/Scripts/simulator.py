@@ -25,7 +25,7 @@ def check(family,runtime):
             if result.exists(): break
             time.sleep(1)
         actual=json.loads(result.read_text())
-        if actual!=[True,True,149,2,19,True]: raise AssertionError(actual)
+        if actual!=[True,True,605,6,19,True]: raise AssertionError(actual)
         print(family,types[0]['name'],actual,flush=True)
         time.sleep(1)
         ctl('io',dev,'screenshot',root/'build'/f'{family}.png')
