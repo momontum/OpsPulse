@@ -72,17 +72,17 @@ function home(){
  let p=plan(),i=p.answers.length,n=p.ids.length,completed=i===n,q=wordOfDay();
  let progress=Object.keys(data.history).length+(data.history[day()]?0:1);
  return '<header class="between"><div class="brand"><img src="logo.svg" width="34" height="34" alt="">拾阶英语<span>PETS-3</span></div>'+button('tab:3',icon('fire',21)+'<strong>'+streak()+'</strong> 天','streak','连续学习 '+streak()+' 天，查看学习记录')+'</header>'+levelSwitch()+
- '<section class="hero"><div class="eyebrow">DAY '+String(progress).padStart(2,'0')+button('path',paths[data.style]+icon('down',13),'path')+'</div><h1>'+(completed?'今日已完成':'今日学习计划')+'</h1><p>'+(data.style===0?labels[level]:data.style===1?'听力优先 · 跟读复述':data.style===2?'短文精读 · 读写结合':'按答题记录分配练习')+'</p><div class="progress">'+bar(i,n)+'<span>'+i+' / '+n+' 题</span></div>'+button('daily',(completed?'查看结果':i?'继续学习':'开始学习')+icon('arr',19),'primary')+'</section>'+
- shortcuts()+homeTools()+sub('专项训练',button('intro',icon('test',17)+'水平测试'+icon('right',15),'link'))+
+ '<section class="hero"><div class="eyebrow">DAY '+String(progress).padStart(2,'0')+button('path',paths[data.style]+icon('down',13),'path')+'</div><h1>'+(completed?'基础计划已完成':'今日学习计划')+'</h1><p>'+(data.style===0?labels[level]:data.style===1?'听力优先 · 跟读复述':data.style===2?'短文精读 · 读写结合':'按答题记录分配练习')+'</p><div class="progress">'+bar(i,n)+'<span>'+i+' / '+n+' 题</span></div>'+button('daily',(completed?'查看结果':i?'继续学习':'开始学习')+icon('arr',19),'primary')+'</section>'+
+ syllabusTile()+shortcuts()+'<div class="studyToolsWrap">'+homeTools()+'</div>'+sub('专项训练',button('intro',icon('test',17)+'水平测试'+icon('right',15),'link'))+
  '<div class="tiles">'+['l','r','w','s'].map((t,j)=>button('cat:'+t,'<div><h3>'+names[t]+'</h3><p>'+[['慢速听辨','短句精读','句型仿写','开口跟读'],['抓取细节','语篇理解','实用邮件','情景对话'],['听懂言外之意','逻辑推断','观点论证','连续表达']][level][j]+'</p></div>'+art(t),'tile '+t)).join('')+'</div>'+
  sub('每日一词',next('cat:v','词汇练习'))+'<article class="word white"><div class="between"><div class="flex"><strong>'+q.word+'</strong>'+button('speak:'+q.id,icon('sound',20),'sound round','单词发音')+'</div>'+fav(q.id)+'</div><p><em>'+q.pos+'</em> '+q.zh+'</p><p class="english">'+enc(q.ex)+'</p>'+(q.topic?'<small>'+q.topic+' · '+button('readWord:'+q.id,'听例句','link')+'</small>':'<details><summary>查看译文</summary><p>'+q.cn+'</p></details>')+'</article>';
 }
-function library(){return topName('分级题库',next('levels','分级说明'))+levelSwitch()+
+function library(){return topName('分级题库',next('levels','分级说明'))+levelSwitch()+syllabusTile()+
  '<div class="panel callout"><div class="between"><h2>'+icon('clock')+'限时挑战</h2>'+small('timed','play','开始')+'</div><p>8 分钟 · 10 题 · 交卷后看解析</p><p>本档最高成绩 '+(data.best[level]==null?'暂无记录':data.best[level]+' / 10')+'</p></div>'+
  sub('专项练习','<small>'+levels[level]+' · '+items(level).length+' 项</small>')+'<div class="white rows">'+['v','g','l','r','w','s'].map(t=>{
   let a=items(level,t),n=a.filter(done).length;
   return button('cat:'+t,'<div class="thumb '+t+'">'+art(t==='g'?'w':t)+'</div><div class="grow"><div class="between"><h3>'+names[t]+'</h3><small>'+n+' / '+a.length+'</small></div>'+bar(n,a.length)+'</div>'+icon('right',16),'row')
- }).join('')+'</div><p class="note">三档共 597 项专项练习，另有 8 道摸底题。进入专项可按主题、未练、错题或收藏筛选。</p>'}
+ }).join('')+'</div><p class="note">常规题库含 597 项分级训练和 8 道摸底题。点上方“今日大纲推荐”可进入另设的 297 项大纲专项。</p>'}
 function row(q,i){
  let s=score(q),text=q.type==='v'?(q.level?q.prompt:q.ex):q.prompt;
  return button('single:'+q.id,'<span class="num '+(s.wrong?'bad':done(q)?'ok':'')+'">'+(s.wrong?'!':done(q)?icon('tick',17):String(i+1).padStart(2,0))+'</span><div class="grow"><h3>'+(route?'':levels[q.level]+' · ')+enc(q.title)+(data.fav[q.id]?' <span class="marked">★</span>':'')+'</h3><small class="cut">'+(q.type==='w'&&data.drafts[q.id]?'草稿 · ':'')+enc(text)+'</small></div>'+icon('right',16),'row')
@@ -121,7 +121,7 @@ document.addEventListener('change',e=>{
 });
 function reviews(){
  let keys=['wrong','due','fav'],a=reviewQs(review),i=keys.indexOf(review);
- return topName('复习本',next('rule','复习规则'))+paperReviewLink()+'<div class="levels review">'+keys.map((k,j)=>button('review:'+k,['错题','待复习','收藏'][j]+' '+reviewQs(k).length,k===review?'active':'')).join('')+'</div>'+
+ return topName('复习本',next('rule','复习规则'))+syllabusReviewLink()+paperReviewLink()+'<div class="levels review">'+keys.map((k,j)=>button('review:'+k,['错题','待复习','收藏'][j]+' '+reviewQs(k).length,k===review?'active':'')).join('')+'</div>'+
  (a.length?(a.some(q=>q.options)?button('batchReview','练习选择题（'+Math.min(10,a.filter(q=>q.options).length)+' 题）'+icon('arr',18),'primary full'):'')+'<div class="white rows spaced">'+a.map(row).join('')+'</div>':
  '<div class="empty">'+icon(['test','clock','star'][i],44)+'<h2>'+['暂时没有错题','今天的复习已清空','还没有收藏'][i]+'</h2><p>'+['练习中答错的题会自动收进这里。','答对后，题目会在后续复习日出现。','点击题目右上角的星星，随时回来查看。'][i]+'</p>'+small('tab:1','book','去题库练习')+'</div>')
 }
@@ -132,12 +132,12 @@ function profile(){
  '<div class="panel callout"><div class="metrics">'+[[Object.keys(data.history).length,'学习天数'],[total,'累计答题'],[total?Math.round(100*right/total)+'%':'—','正确率']].map(([n,t])=>'<div><strong>'+n+'</strong><small>'+t+'</small></div>').join('')+'</div><div class="week">'+week.map((x,i)=>'<div><span class="'+(data.history[x]?'studied':'')+'">'+(data.history[x]?icon('tick',15):x.slice(-2))+'</span><small>'+(i===6?'今天':'日一二三四五六'[new Date(x+'T12:00:00').getDay()])+'</small></div>').join('')+'</div></div>'+
  button('report',icon('wave')+'查看学习报告'+icon('right',16),'small full')+
  sub('学习设置')+'<div class="white rows">'+[['examDate','clock','考试日期',data.examDay||'设置日期'],['levels','flag','学习阶段',levels[level]],['path','book','学习方式',paths[data.style]],['goal','goal','每日计划',(data.size?'固定 ':'自动 ')+desired()+' 题'],['intro','test','水平测试',data.place?'上次 '+data.place.n+'/8':'未测试'],['voice','sound','发音与录音','设置说明']].map(([a,ic,n,t])=>button(a,icon(ic,20)+'<h3 class="grow">'+n+'</h3><small>'+t+'</small>'+icon('right',16),'row')).join('')+'</div>'+
- sub('写作草稿','<small>仅保存在本机</small>')+'<div class="white rows">'+(Object.keys(data.drafts).filter(k=>data.drafts[k].trim()).map((k,i)=>row(bank[k],i)).join('')||'<p class="note">在写作训练中输入英文后会自动保存。</p>')+'</div><p class="note">答题统计含重复练习，不含水平测试和自查任务。</p>';
+ sub('写作草稿','<small>仅保存在本机</small>')+'<div class="white rows">'+(Object.keys(data.drafts).filter(k=>data.drafts[k].trim()).map((k,i)=>row(bank[k]||syllabusBank[k],i)).join('')||'<p class="note">在写作训练中输入英文后会自动保存。</p>')+'</div><p class="note">答题统计含重复练习，不含水平测试和自查任务。</p>';
 }
 function render(reset=true){
  settleExpiredPapers();
  clearInterval(tHandle);tHandle=null;currentId='';run=null;overlay.innerHTML='';nav.hidden=false;bottom();
- page.className='';page.innerHTML=route==='report'?trainingReport():route?category(route):[home,library,reviews,profile,hub][tab]();
+ page.className='';page.innerHTML=route==='syllabus'?syllabusHub():route==='syList'?syllabusList():route==='report'?trainingReport():route?category(route):[home,library,reviews,profile,hub][tab]();
  if(reset)window.scrollTo(0,0)
 }
 function sheet(title,body){overlay.innerHTML='<div class="shade" data-act="close"></div><section class="sheet"><div class="between"><h2>'+title+'</h2>'+button('close',icon('close'),'round','关闭')+'</div>'+body+'</section>'}
@@ -145,14 +145,14 @@ function info(a){
  const tips={
  intro:['水平测试','用 8 道词汇、语法和阅读题估计学习起点，不代表正式考试成绩。答对 0–3 题推荐初级，4–6 题中级，7–8 题高级。'+(data.place?'<br><br>上次答对 '+data.place.n+' 题，推荐'+levels[data.place.level]+'。':'')],
  rule:['复习规则','错题会保留到重新答对。答对后依次间隔 1、3、7、14 天复习，以后每隔 14 天再练。答错后重新开始。各档练习集中在同一本复习本里。<br><br>收藏独立保留，可随时点星星取消。水平测试单独统计。'],
- about:['拾阶英语 · 1.3.0','面向全国英语等级考试三级（PETS-3）的独立学习工具。三档代表学习起点，目标均为三级。提供分级训练、原创模考与南京大学网站历年真题入口。<br><br>练习记录和草稿仅保存在此设备，卸载或清除应用数据后会丢失。真题 PDF 按需联网读取。英文作文在设备本地检查，本版面向个人学习。详见 AI 作文批改中的模型说明。'],
+ about:['拾阶英语 · 1.4.0','面向全国英语等级考试三级（PETS-3）的独立学习工具。三档代表学习起点，目标均为三级。提供分级训练、原创模考与南京大学网站历年真题入口。<br><br>练习记录和草稿仅保存在此设备，卸载或清除应用数据后会丢失。真题 PDF 按需联网读取。英文作文在设备本地检查，本版面向个人学习。详见 AI 作文批改中的模型说明。'],
  voice:['发音与录音','朗读调用手机的英语文字转语音服务。请在系统设置里搜索“文字转语音”，选择支持英语的引擎并下载英语语音包。没有英语语音时，可展开听力原文练习。<br><br>麦克风仅用于主动录音。每次最多录 2 分钟，离开当前口语题或重录会清除上次录音。也可只用计时练习。'],
  timed:['限时挑战','当前为'+levels[level]+'。随机抽取 3 道词汇、3 道听力与 4 道阅读题，限时 8 分钟。提交单题后不能修改。时间到自动交卷，未答题按未得分处理。<br><br>这是自测短练习，分数仅用于跟踪进步。']
  };
  if(tips[a])return sheet(tips[a][0],'<p>'+tips[a][1]+'</p>'+(a==='intro'?button('startp','开始测试','primary full'):a==='timed'?button('startt','开始计时','primary full'):a==='voice'?small('try','sound','试听英语发音'):''));
  if(a==='levels')return sheet('选择学习阶段','<p>三个阶段都面向 PETS 三级，可随时切换。</p>'+levels.map((l,i)=>button('level:'+i,'<h3>'+l+(level===i?' · 当前':'')+'</h3><p>'+modes[i]+'</p>','pick '+(level===i?'picked':''))).join('')+small('intro','test','测一测适合我的阶段'));
  if(a==='path')return sheet('选择学习方式','<p>四种方式分别记录当天进度，随时切换。题量可在「我的」中调整。</p>'+paths.map((t,i)=>button('style:'+i,'<h3>'+t+' · '+(data.size||defaultSizes()[i])+' 题'+(data.style===i?' · 当前':'')+'</h3><p>'+pathDescriptions[i]+'</p>','pick '+(data.style===i?'picked':''))).join(''));
- if(a==='goal')return sheet('每日题量','<p>调整后立即应用。已开始的计划将从次日调整，今天的答题进度会保留。</p>'+[0,6,10,15].map((n,i)=>button('goalset:'+n,['根据学习方式自动分配','轻量 · 6 题','常规 · 10 题','加强 · 15 题'][i]+(data.size===n?icon('tick'):''),'pick between '+(data.size===n?'picked':''))).join(''));
+ if(a==='goal')return sheet('每日题量','<p>调整常规学习计划的题量。已开始的计划从次日调整，大纲推荐仍为每天三组。</p>'+[0,6,10,15].map((n,i)=>button('goalset:'+n,['根据学习方式自动分配','轻量 · 6 题','常规 · 10 题','加强 · 15 题'][i]+(data.size===n?icon('tick'):''),'pick between '+(data.size===n?'picked':''))).join(''));
 }
 function stopSpeech(){if(native)native.silence();else if(window.speechSynthesis)speechSynthesis.cancel()}
 function say(text,speed=1){
@@ -262,13 +262,14 @@ function paintRecord(){
 }
 window.audioEvent=(state,message)=>{
  if(message)toast(message);
- if(!currentId||bank[currentId].type!=='s')return;
+ if(!currentId||(bank[currentId]||syllabusBank[currentId]).type!=='s')return;
  if(state==='recording'){recorded=false;oralTime=0;oralStart=Date.now()}
  if(state==='ready'||state==='error'){if(oralStart)oralTime=elapsed();oralStart=0;recorded=state==='ready'}
  recState=state;paintRecord()
 };
 window.showMessage=toast;
 function act(a,id){
+ if(a.startsWith('sy'))return syllabusAction(a,id);
  if(a.charAt(0)==='x')return examAction(a,id);
  if(a==='close'){
   if(dictation){stopSpeech();dictation=null}
@@ -290,7 +291,7 @@ function act(a,id){
    if(quiz())return sheet('退出本次练习？','<p>本次未交卷的答案将不会保存。</p>'+button('finish','退出练习','primary full')+button('close','继续作答','plain'));
    return act('finish')
   }
-  if(route){route='';render();return}
+  if(route){route=route==='syList'?'syllabus':'';render();return}
   if(tab!==0)return act('tab','0');
   if(native)native.background();
   return
@@ -318,14 +319,14 @@ function act(a,id){
  if(a==='startt')return start('timed',shuffle(['v','l','r'].map((t,i)=>shuffle(items(level,t)).slice(0,[3,3,4][i])).reduce((a,b)=>a.concat(b),[])));
  if(a==='extra'){resetFilters();cleanup();route=id;render();return}
  if(a==='daily')return start('daily');
- if(a==='single')return start('single',[bank[id]]);
+ if(a==='single')return syllabusBank[id]?syllabusOpen(id):start('single',[bank[id]]);
  if(a==='batch')return start('batch',shuffle(filtered()).sort((x,y)=>Number(done(x))-Number(done(y))).slice(0,6));
  if(a==='batchReview')return start('review',reviewQs(review).filter(q=>q.options).slice(0,10));
  if(a==='retry'&&run)return start('review',run.ids.map(k=>bank[k]).filter((q,i)=>run.answers[i]!==q.answer));
  if(a==='try')return say('Welcome to your English practice. Let’s get started.');
  if(a==='speak')return say(bank[id].word,.85);
  if(a==='silence')return stopSpeech();
- let q=bank[currentId];
+ let q=bank[currentId]||syllabusBank[currentId];
  if(!q)return info(a);
  if(a==='pick'&&lastChoice==null){selection=+id;paintChoices(q);return}
  if(a==='submit')return submit();
@@ -351,6 +352,6 @@ function act(a,id){
 }
 document.addEventListener('click',e=>{let b=e.target.closest('[data-act]');if(b&&!b.disabled)act(...b.dataset.act.split(':'))});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')act('back')});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSpeech();else if(desk){if(desk==='paper')examTick()}else if(run&&run.end)tick();else if(!run&&!overlay.innerHTML&&(!route||route==='report'))render(false)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSpeech();else if(desk){if(desk==='paper')examTick()}else if(run&&run.end)tick();else if(!run&&!overlay.innerHTML&&(!route||route==='report'||route==='syllabus'||route==='syList'))render(false)});
 window.goBack=()=>act('back');
 render();if(storageError)toast('未能读取原记录，本次练习暂不保存。请重开应用');

@@ -49,3 +49,4 @@ for(const [i,t] of exams.entries()){
  for(let k of [1,2])assert.equal(t.essay.chart.reduce((s,row)=>s+row[k],0),100);
 }
 console.log('Validated',texts.size,'distinct passages,',essays.size,'essays and',exams.length*55,'objective items');
+require('./check_syllabus.js');

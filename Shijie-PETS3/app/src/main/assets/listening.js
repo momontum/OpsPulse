@@ -36,7 +36,7 @@ function studySentences(text) {
 
 function beginDictation(group) {
   const isBank = group === 'item';
-  const source = isBank ? bank[currentId].passage : getPaper().groups[+group].text;
+  const source = isBank ? (bank[currentId]||syllabusBank[currentId]).passage : getPaper().groups[+group].text;
   stopSpeech();
   dictation = {
     lines: studySentences(source), index: 0, drafts: [], checked: [],

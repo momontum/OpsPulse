@@ -121,7 +121,7 @@ function writingAction(a,id){
  if(a==='xai-stop'){draftChanged();$('aiReport').innerHTML='<p>已停止，原文未改动。</p>';return}
  if(a==='xai-run'){
    let base=$('draft').value,parts=segmentsOf(base);
-   const assignment=editor?editor.assignment:bank[currentId];
+   const assignment=editor?editor.assignment:(bank[currentId]||syllabusBank[currentId]);
    if(!parts.length)return toast('请先输入至少含两个单词的英文句子');
    if(parts.length>36||wordCount(base)>350||base.length>6000)return toast('请分段批改，每次不超过 350 词、36 句');
    work={base,parts,assignment,received:0};

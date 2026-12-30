@@ -120,7 +120,7 @@ function weeklyView() {
     values.map((n, i) => '<div><strong>' + n + '</strong><div class="activityTrack"><i style="height:' +
       (100 * n / max) + '%"></i></div><small>' +
       (i === 6 ? '今天' : week[i].slice(5).replace('-', '/')) + '</small></div>').join('') +
-    '</div><small>每次专项作答、完成自查或提交有作答的模考记 1 次。</small></section>';
+    '</div><small>专项单题作答、大纲整组核对、自查和有作答的模考各记 1 次。</small></section>';
 }
 
 function focusRow(area) {
@@ -143,7 +143,7 @@ function trainingReport() {
   return head('学习报告') + weeklyView() + sub(title, '<small>累计正确率</small>') +
     levelSwitch() + '<section class="white focusRows">' + areas.map(focusRow).join('') + '</section>' +
     '<p class="note">点击一行开始练习。先练错题和到期题，再补新题。正确率按该阶段专项答题次数计算。</p>' +
-    examHistory();
+    syllabusReport() + examHistory();
 }
 
 function examHistory() {
