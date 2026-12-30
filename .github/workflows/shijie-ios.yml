@@ -3,11 +3,16 @@ on:
   push:
     branches: ['feature/shijie-pets3-ios']
     paths: ['Shijie-PETS3-iOS/**', '.github/workflows/shijie-ios.yml']
+  pull_request:
+    types: [opened, reopened]
+    branches: [main]
+    paths: ['Shijie-PETS3-iOS/**', '.github/workflows/shijie-ios.yml']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   ios:
+    if: github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feature/shijie-pets3-ios')
     runs-on: macos-15
     timeout-minutes: 25
     defaults:
