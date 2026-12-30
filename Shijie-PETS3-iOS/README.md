@@ -42,6 +42,7 @@ python3 -m playwright install webkit
 python3 Tests/test_study.py
 python3 Tests/test_all_items.py
 python3 Tests/test_exam.py
+python3 Tests/test_apple.py
 ```
 
 可选的独立 C++ 模型测试需要桌面版 ONNX Runtime 1.20.0 共享库。将 ORT_LIB 设为库所在目录后运行 `bash Tests/test-grammar.sh`。
