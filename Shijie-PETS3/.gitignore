@@ -1,0 +1,16 @@
+build/
+.idea/
+*.p12
+*.jks
+*.apk
+*.idsig
+*.keystore
+*.pem
+*.key
+*.env
+local.properties
+__pycache__/
+deps/runtime.aar
+deps/assets/model/
+deps/*.part
+deps/tmp*/
