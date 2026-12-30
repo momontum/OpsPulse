@@ -4,7 +4,8 @@
   if(!bridge) return;
   const seed=window.shijieSeed || {};
   delete window.shijieSeed;
-  let state=seed.state||'';
+  // A new install has no progress file. Return a valid empty JSON object.
+  let state=seed.state||'{}';
   const papers=new Set(seed.cached||[]);
   const post=(cmd,...args)=>bridge.postMessage({cmd,args});
   const call=cmd=>(...args)=>post(cmd,...args);

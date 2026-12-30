@@ -36,6 +36,25 @@ def messages(p,cmd):
 
 with sync_playwright() as w:
     browser=w.webkit.launch(executable_path=os.environ.get("WEBKIT") or None)
+    # A brand-new installation and an unreadable existing file both have no
+    # initial JSON. Only the first one should be able to save progress.
+    for read_failed in (False,True):
+        blank=browser.new_page(viewport={'width':390,'height':844},has_touch=True,is_mobile=True)
+        blank.add_init_script("""
+          window.shijieSeed={state:'',cached:[],readFailed:%s};
+          window.testMessages=[];
+          window.webkit={messageHandlers:{study:{postMessage:o=>testMessages.push(o)}}};
+        """ % str(read_failed).lower())
+        blank.goto(url)
+        assert blank.evaluate("!storageError && level===0 && !document.querySelector('#toast.show')")
+        go(blank,'level:2')
+        saved=messages(blank,'save')
+        if read_failed:
+            assert not saved
+        else:
+            assert saved and blank.evaluate("JSON.parse(Pets.load()).level===2")
+        blank.close()
+    print('OK first launch, initial selection and write protection on read failure')
     p=browser.new_page(viewport={'width':390,'height':844},has_touch=True,is_mobile=True)
     p.set_default_timeout(9000)
     errors=[]
