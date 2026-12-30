@@ -1,0 +1,62 @@
+.syTile,.syRow,.syGo,.syScore,.syNumbers{display:flex;align-items:center}
+.syTile,.syRow{width:100%;text-align:left;gap:10px;min-height:65px}
+.syTile{margin:12px 0 0;padding:12px 13px;color:#173b3b;background:linear-gradient(112deg,#fff 35%,#f0faf7)}
+.library>.syTile,.syTile+.panel{margin-bottom:15px}
+.syTile small,.syRow small,.syNumbers small{display:block;line-height:1.6;margin-top:3px}
+.syBadge{display:grid;place-items:center;background:#e0f5ee;width:37px;height:37px;border-radius:12px;color:var(--jade)}
+.syRatio,.syGo{font-size:13px;color:var(--jade);font-weight:650}
+.syIntro,.syToday,.syPanel,.syInfo,.syErrors,.syPartner,.syPool{padding:15px 16px}
+.syIntro{border-radius:17px;color:#11544d;background:linear-gradient(105deg,#def5ed,#e9f6fa)}
+.syIntro p,.syToday p,.syInfo p{font-size:14px;margin:4px 0 0}
+.syToday{margin:14px 0 0}
+.syToday .between>b,.syItem b.syBlank{color:var(--jade)}
+.syToday>p{color:var(--muted)}
+.syToday>.bar{margin:13px 0 3px}
+.syToday>.primary,.syErrors[open] summary,.syPanel>h3{margin:8px 0 0}
+.syPanel>h3{margin:0 0 5px}
+.syRow+.syRow,.syPanel h3+.syRow,.syErrors[open] .syRow{border-top:1px solid var(--line)}
+.syRow>span:not(.syMark){font-size:13px}
+.sySections{display:grid;grid-template-columns:1fr;gap:14px}
+.syMark{background:#e9f1ff;color:#334f9c;font-size:12px;border-radius:10px;padding:8px 9px}
+.m2,.m3,.m4{background:#dff5ec;color:#006d58}
+.m5{background:#fff0d6;color:#965617}
+.m6,.m7,.m8{background:#f0eaff;color:#644596}
+.syInfo,.syIntro+.syPanel,.syPartner,.syPool,.syStudy .small.full{margin-top:14px}
+.syErrors summary,.syInfo summary,.syPool summary{font-weight:650;color:#116b61}
+.syErrors summary{color:#9a4e22}
+.syNumbers{justify-content:space-around;text-align:center;color:var(--jade);font-size:18px}
+.syNumbers+.note{padding:10px 0 0}
+.syStudy .question{padding-top:14px}
+.syStudy .passage,.syPartner p{white-space:pre-line;line-height:1.8;font-size:17px}
+.syPartner p{margin:8px 0}
+.syItem{margin:13px 0;background:white;border:1px solid var(--line);border-radius:16px;padding:13px 15px}
+.syItem>b{display:block;line-height:1.55;margin:0 0 8px}
+.syItem .option{font-size:15px;min-height:44px;margin:7px 0}
+.syInput,.syItem .bankSelect{display:block;box-sizing:border-box;border:1px solid #c4dbd5;border-radius:12px;width:100%;min-width:0;max-width:100%;padding:11px;background:var(--bg);font:inherit;font-size:16px}
+.syBlank{display:inline;padding:0 4px;background:#ddf5ed;color:#085f50;border-radius:4px}
+.syPool span{display:inline-block;margin:7px 7px 0 0;font-size:14px;background:var(--bg);border-radius:6px;padding:5px}
+.syCheck,.syScore{padding:12px;background:#e7f6ef;border-radius:12px;color:#10644d}
+.syCheck p{margin-top:5px;font-size:14px}
+.syCheck.syMiss{background:#fff0e7;color:#914217}
+.syScore{justify-content:space-between;margin:0 0 12px}
+#syStatus{text-align:center;color:var(--muted);padding:5px 0 14px;font-size:14px}
+.syStudy .primary:disabled{opacity:.5}
+.syStudy .chart{margin:14px 0}
+.syStudy .chart h3{overflow-wrap:anywhere}
+@media(min-width:680px){
+  .sySections{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .syGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+  .syGrid>div:first-child{position:sticky;top:14px;max-height:80vh;overflow:auto}
+  .syGrid .syItem:first-child{margin-top:0}
+}
+@media(max-width:365px){
+  .syBadge{display:none}
+  .syTile{padding:10px 12px}
+  .syRow{gap:6px}
+  .syIntro,.syToday,.syPanel,.syItem{padding:12px}
+}
+
+.syReview{margin:0 0 13px;padding:12px 14px;color:var(--jade);min-height:54px}
+.syReturn{display:flex;margin:4px 0 12px auto;min-height:36px}
+.syStudy .syInput{min-height:46px}
+.syTile+.shortcuts{margin-top:12px}

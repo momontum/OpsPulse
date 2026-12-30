@@ -99,7 +99,7 @@ static NSString *JSON(id value) {
     if(self.readFailed) [self message:@"本机记录读取失败，已停止写入以保护已有进度。请重新打开应用。"];
 #if DEBUG && TARGET_OS_SIMULATOR
     if ([NSProcessInfo.processInfo.arguments containsObject:@"--check-ui"]) {
-        [webView evaluateJavaScript:@"[typeof Study==='object' && !storageError,typeof Pets==='object',Object.keys(bank).length,exams.length,periods.length,!!document.querySelector('[data-act=daily]')]" completionHandler:^(id result,NSError *error) {
+        [webView evaluateJavaScript:@"[typeof Study==='object' && !storageError,typeof Pets==='object',Object.keys(bank).length,exams.length,periods.length,!!document.querySelector('[data-act=daily]'),Object.keys(syllabusBank).length,syllabusPlan().length,!!document.querySelector('[data-act=syHome]'),typeof beginDictation==='function' && typeof trainingReport==='function']" completionHandler:^(id result,NSError *error) {
             if ([result isKindOfClass:NSArray.class]) {
                 NSURL *docs=[NSFileManager.defaultManager URLsForDirectory:NSDocumentDirectory inDomains:NSUserDomainMask].firstObject;
                 [[NSJSONSerialization dataWithJSONObject:result options:0 error:nil] writeToURL:[docs URLByAppendingPathComponent:@"ui-test.json"] atomically:YES];
