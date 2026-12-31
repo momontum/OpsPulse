@@ -16,7 +16,7 @@ level=data.level;
 function toast(s){$('toast').textContent=s;$('toast').className='show';clearTimeout(toastHandle);toastHandle=setTimeout(()=>$('toast').className='',2700)}
 function save(){
  if(storageError){toast('未能读取原记录，本次练习暂不保存。请重开应用');return}
- try{let raw=JSON.stringify(data);if(native)native.save(raw);else localStorage.setItem(key,raw)}catch(e){toast('无法保存进度，请检查本机存储空间')}}
+ try{markSprint();let raw=JSON.stringify(data);if(native)native.save(raw);else localStorage.setItem(key,raw)}catch(e){toast('无法保存进度，请检查本机存储空间')}}
 const button=(action,html,cls='',label='',disabled=false)=>'<button type="button" data-act="'+action+'" class="'+cls+'" '+(label?'aria-label="'+enc(label)+'"':'')+(disabled?' disabled':'')+'>'+html+'</button>';
 const next=(a,t)=>button(a,t+icon('right',16),'link');
 const small=(a,ic,txt,cls='')=>button(a,icon(ic,18)+txt,'small '+cls);
@@ -114,7 +114,7 @@ document.addEventListener('change',e=>{
 });
 function reviews(){
  let keys=['wrong','due','fav'],a=reviewQs(review),i=keys.indexOf(review);
- return topName('复习本',next('rule','复习规则'))+syllabusReviewLink()+paperReviewLink()+'<div class="levels review">'+keys.map((k,j)=>button('review:'+k,['错题','待复习','收藏'][j]+' '+reviewQs(k).length,k===review?'active':'')).join('')+'</div>'+
+ return topName('复习本',next('rule','复习规则'))+sprintEntry()+syllabusReviewLink()+paperReviewLink()+'<div class="levels review">'+keys.map((k,j)=>button('review:'+k,['错题','待复习','收藏'][j]+' '+reviewQs(k).length,k===review?'active':'')).join('')+'</div>'+
  (a.length?(a.some(q=>q.options)?button('batchReview','练习选择题（'+Math.min(10,a.filter(q=>q.options).length)+' 题）'+icon('arr',18),'primary full'):'')+'<div class="white rows spaced">'+a.map(row).join('')+'</div>':
  '<div class="empty">'+icon(['test','clock','star'][i],44)+'<h2>'+['暂时没有错题','今天的复习已清空','还没有收藏'][i]+'</h2><p>'+['练习中答错的题会自动收进这里。','答对后，题目会在后续复习日出现。','点击题目右上角的星星，随时回来查看。'][i]+'</p>'+small('tab:1','book','去题库练习')+'</div>')
 }
@@ -130,7 +130,7 @@ function profile(){
 function render(reset=true){
  settleExpiredPapers();
  clearInterval(tHandle);tHandle=null;currentId='';run=null;overlay.innerHTML='';nav.hidden=false;bottom();
- page.className=route?'subject':['dashboard','library','reviews','profile','examHub'][tab];page.innerHTML=route==='coach'?coachHub():route==='syllabus'?syllabusHub():route==='syList'?syllabusList():route==='report'?trainingReport():route?category(route):[home,library,reviews,profile,hub][tab]();
+ page.className=route?'subject':['dashboard','library','reviews','profile','examHub'][tab];page.innerHTML=route==='sprint'?sprintHub():route==='coach'?coachHub()+(sprintDiagnostic?button('fpOpen','返回今日冲刺','primary full'):''):route==='syllabus'?syllabusHub():route==='syList'?syllabusList():route==='report'?trainingReport():route?category(route):[home,library,reviews,profile,hub][tab]();
  if(reset)window.scrollTo(0,0)
 }
 function sheet(title,body){overlay.innerHTML='<div class="shade" data-act="close"></div><section class="sheet"><div class="between"><h2>'+title+'</h2>'+button('close',icon('close'),'round','关闭')+'</div>'+body+'</section>'}
@@ -138,7 +138,7 @@ function info(a){
  const tips={
  intro:['水平测试','用 8 道词汇、语法和阅读题估计学习起点，不代表正式考试成绩。答对 0–3 题推荐初级，4–6 题中级，7–8 题高级。'+(data.place?'<br><br>上次答对 '+data.place.n+' 题，推荐'+levels[data.place.level]+'。':'')],
  rule:['复习规则','错题会保留到重新答对。答对后依次间隔 1、3、7、14 天复习，以后每隔 14 天再练。答错后重新开始。各档练习集中在同一本复习本里。<br><br>收藏独立保留，可随时点星星取消。水平测试单独统计。'],
- about:['拾阶英语 · iOS 1.5.0','面向全国英语等级考试三级（PETS-3）的独立学习工具。三档代表学习起点，目标均为三级。提供分级训练、原创模考与南京大学网站历年真题入口。<br><br>练习记录和草稿仅保存在此设备，卸载或清除应用数据后会丢失。真题 PDF 按需联网读取。英文作文在设备本地检查，本版面向个人学习。详见 AI 作文批改中的模型说明。'],
+ about:['拾阶英语 · iOS 1.6.0','面向全国英语等级考试三级（PETS-3）的独立学习工具。三档代表学习起点，目标均为三级。提供分级训练、原创模考与南京大学网站历年真题入口。<br><br>练习记录和草稿仅保存在此设备，卸载或清除应用数据后会丢失。真题 PDF 按需联网读取。英文作文在设备本地检查，本版面向个人学习。详见 AI 作文批改中的模型说明。'],
  voice:['发音与录音','朗读使用系统英语语音。如需更换语音，可在“设置”的“辅助功能”中检查朗读与英语语音选项。没有英语语音时，可展开听力原文练习。<br><br>麦克风仅用于主动录音。每次最多录 2 分钟，离开当前口语题或重录会清除上次录音。也可只用计时练习。'],
  timed:['限时挑战','当前为'+levels[level]+'。随机抽取 3 道词汇、3 道听力与 4 道阅读题，限时 8 分钟。提交单题后不能修改。时间到自动交卷，未答题按未得分处理。<br><br>这是自测短练习，分数仅用于跟踪进步。']
  };
@@ -155,6 +155,7 @@ function say(text,speed=1){
  speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=speed;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))toast('请启用英语语音包，或查看原文')};speechSynthesis.speak(u)
 }
 function cleanup(){
+ resetTake();
  cancelAI();
  clearInterval(tHandle);tHandle=null;stopSpeech();if(native)native.clearAudio();
  recState='idle';oralTime=oralStart=0;recorded=false;currentId='';
@@ -243,7 +244,7 @@ function elapsed(){return oralTime+(oralStart?Math.floor((Date.now()-oralStart)/
 function openEnded(q){
  let w=q.type==='w',text=data.drafts[q.id]||'';
  let editor=w?'<textarea id="draft" maxlength="12000" lang="en" placeholder="在这里写下你的英文回答…">'+enc(text)+'</textarea><div class="between"><small id="status">草稿自动保存在本机</small><small id="wc">'+wordCount(text)+' / '+q.target+' 词</small></div>':
- '<div class="white oral"><strong id="watch">00:00</strong><p>建议表达 '+q.target+' 秒</p><div id="record"></div><p class="note">'+(native?'录音只供本题回听，离开即清除。':'浏览器预览可计时，录音请在应用内使用。')+'</p></div>';
+ '<div class="white oral"><strong id="watch">00:00</strong><p>建议表达 '+q.target+' 秒</p><div id="record"></div><div id="voiceNotes" aria-live="polite"></div><p class="note">'+(native?'录音只供本题回听，离开即清除。':'浏览器预览可计时，录音请在应用内使用。')+'</p></div>';
  $('question').innerHTML='<h2>'+q.title+'</h2><p class="passage">'+enc(q.prompt)+'</p>'+(!w?small('read','sound','听题目'):'')+hint(q)+editor+(w?aiZone():'')+
  '<details class="white example"><summary>查看参考'+(w?'范文':'表达')+'</summary><p class="passage">'+enc(q.model)+'</p>'+small('model','sound','朗读范例')+'</details>'+
  '<div class="check white"><h3>自我检查</h3><p>逐项对照，完成后记录本次练习。</p>'+q.list.map(s=>'<label><input type="checkbox">'+s+'</label>').join('')+'</div>'+button('complete','完成自查','primary full')+'<p class="note">自查记录不计入客观题正确率。</p>';
@@ -256,18 +257,19 @@ function paintRecord(){
 }
 window.audioEvent=(state,message)=>{
  if(message)toast(message);
- if(!currentId||(bank[currentId]||syllabusBank[currentId]).type!=='s')return;
- if(state==='recording'){recorded=false;oralTime=0;oralStart=Date.now()}
+ if(!$('record')||(route!=='sounds'&&(!currentId||(bank[currentId]||syllabusBank[currentId]).type!=='s')))return;
+ if(state==='recording'){if($('voiceNotes'))$('voiceNotes').innerHTML='';recorded=false;oralTime=0;oralStart=Date.now()}
  if(state==='ready'||state==='error'){if(oralStart)oralTime=elapsed();oralStart=0;recorded=state==='ready'}
  recState=state;paintRecord()
 };
 window.showMessage=toast;
 function act(a,id){
+ if(a.startsWith('fp'))return sprintAction(a,id);
  if(a.startsWith('ct'))return coachAction(a,id);
  if(a.startsWith('sy'))return syllabusAction(a,id);
  if(a.charAt(0)==='x')return examAction(a,id);
  if(a==='close'){
-  if(dictation){stopSpeech();dictation=null}
+  if(dictation){stopSpeech();dictation=null;if(!run&&!desk&&(!route||route==='sprint'))return render(false)}
   overlay.innerHTML='';return
  }
  if(a==='dictate')return beginDictation(id);
@@ -286,6 +288,7 @@ function act(a,id){
    if(quiz())return sheet('退出本次练习？','<p>本次未交卷的答案将不会保存。</p>'+button('finish','退出练习','primary full')+button('close','继续作答','plain'));
    return act('finish')
   }
+  if(route==='sounds'||(route==='coach'&&sprintDiagnostic))return sprintAction('fpOpen');
   if(route==='ctQuiz'||route==='ctReview')return coachAction('ctHome');
   if(route){route=route==='syList'?'syllabus':'';render();return}
   if(tab!==0)return act('tab','0');
@@ -293,7 +296,7 @@ function act(a,id){
   return
  }
  if(a==='finish'){cleanup();render();return}
- if(a==='tab'){if(+id!==4)examFilter='all';tab=+id;route='';stopSpeech();render();return}
+ if(a==='tab'){sprintDiagnostic=false;if(+id!==4)examFilter='all';tab=+id;route='';stopSpeech();render();return}
  if(a==='examDate')return editExamDate();
  if(a==='setDate'||a==='clearDate')return updateExamDate(a==='clearDate');
  if(a==='report'){route='report';render();return}
@@ -322,7 +325,7 @@ function act(a,id){
  if(a==='try')return say('Welcome to your English practice. Let’s get started.');
  if(a==='speak')return say(bank[id].word,.85);
  if(a==='silence')return stopSpeech();
- let q=bank[currentId]||syllabusBank[currentId];
+ let q=bank[currentId]||syllabusBank[currentId]||(route==='sounds'?{type:'s'}:null);
  if(!q)return info(a);
  if(a==='pick'&&lastChoice==null){selection=+id;paintChoices(q);return}
  if(a==='submit')return submit();
@@ -340,6 +343,7 @@ function act(a,id){
  if(a==='replay'){stopSpeech();native.replay();return}
  if(a==='stopPlay'){native.stopPlay();return}
  if(a==='complete'){
+  if(['recording','playing','waiting'].includes(recState))return toast('请先停止录音或回放');
   if(q.type==='w'&&!wordCount($('draft').value))return toast('请先输入英文草稿');
   if(q.type==='s'&&!elapsed()&&!recorded)return toast('请先进行录音或计时练习');
   if(document.querySelectorAll('input:checked').length<q.list.length)return toast('请逐项检查，确认后勾选');
@@ -348,6 +352,6 @@ function act(a,id){
 }
 document.addEventListener('click',e=>{let b=e.target.closest('[data-act]');if(b&&!b.disabled)act(...b.dataset.act.split(':'))});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')act('back')});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSpeech();else if(desk){if(desk==='paper')examTick()}else if(run&&run.end)tick();else if(!run&&!overlay.innerHTML&&(!route||route==='coach'||route==='report'||route==='syllabus'||route==='syList'))render(false)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSpeech();else if(desk){if(desk==='paper')examTick()}else if(run&&run.end)tick();else if(!run&&!overlay.innerHTML&&(!route||route==='sprint'||route==='coach'||route==='report'||route==='syllabus'||route==='syList'))render(false)});
 window.goBack=()=>act('back');
 render();if(storageError)toast('未能读取原记录，本次练习暂不保存。请重开应用');

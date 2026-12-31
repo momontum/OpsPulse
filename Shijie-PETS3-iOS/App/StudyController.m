@@ -24,6 +24,8 @@ static NSString *JSON(id value) {
 @property(nonatomic,strong) NSURL *stateURL;
 @property(nonatomic,strong) NSURL *clipURL;
 @property(nonatomic,strong) AVAudioRecorder *recorder;
+@property(nonatomic,strong) NSTimer *peakTimer;
+@property(nonatomic,strong) NSMutableArray *peakSeries;
 @property(nonatomic,strong) AVAudioPlayer *player;
 @property(nonatomic,strong) AVSpeechSynthesizer *speaker;
 @property(nonatomic,strong) AVSpeechUtterance *currentSpeech;
@@ -99,7 +101,7 @@ static NSString *JSON(id value) {
     if(self.readFailed) [self message:@"本机记录读取失败，已停止写入以保护已有进度。请重新打开应用。"];
 #if DEBUG && TARGET_OS_SIMULATOR
     if ([NSProcessInfo.processInfo.arguments containsObject:@"--check-ui"]) {
-        [webView evaluateJavaScript:@"[typeof Study==='object' && !storageError,typeof Pets==='object',Object.keys(bank).length,exams.length,periods.length,!!document.querySelector('[data-act=daily]'),Object.keys(syllabusBank).length,syllabusPlan().length,!!document.querySelector('[data-act=syHome]'),typeof beginDictation==='function' && typeof trainingReport==='function',coachBank.reduce((n,g)=>n+g[2].length,0),!!document.querySelector('[data-act=ctHome]') && typeof coachHub==='function']" completionHandler:^(id result,NSError *error) {
+        [webView evaluateJavaScript:@"[typeof Study==='object' && !storageError,typeof Pets==='object',Object.keys(bank).length,exams.length,periods.length,!!document.querySelector('[data-act=daily]'),Object.keys(syllabusBank).length,syllabusPlan().length,!!document.querySelector('[data-act=syHome]'),typeof beginDictation==='function' && typeof trainingReport==='function',coachBank.reduce((n,g)=>n+g[2].length,0),!!document.querySelector('[data-act=ctHome]') && typeof coachHub==='function',soundPairs.length,typeof sprintHub==='function' && typeof revisionMetrics==='function' && !!document.querySelector('[data-act=fpOpen]')]" completionHandler:^(id result,NSError *error) {
             if ([result isKindOfClass:NSArray.class]) {
                 NSURL *docs=[NSFileManager.defaultManager URLsForDirectory:NSDocumentDirectory inDomains:NSUserDomainMask].firstObject;
                 [[NSJSONSerialization dataWithJSONObject:result options:0 error:nil] writeToURL:[docs URLByAppendingPathComponent:@"ui-test.json"] atomically:YES];
@@ -184,21 +186,43 @@ static NSString *JSON(id value) {
             NSDictionary *settings=@{AVFormatIDKey:@(kAudioFormatMPEG4AAC),AVSampleRateKey:@44100,AVNumberOfChannelsKey:@1,AVEncoderBitRateKey:@64000};
             self.recorder=[[AVAudioRecorder alloc] initWithURL:self.clipURL settings:settings error:nil];
             self.recorder.delegate=self;
-            if([self.recorder recordForDuration:120]) [self audio:@"recording" text:@""];
+            self.recorder.meteringEnabled=YES;
+            if([self.recorder recordForDuration:120]) {
+                [self audio:@"recording" text:@""];
+                self.peakSeries=[NSMutableArray array];
+                __weak StudyController *weakSelf=self;
+                self.peakTimer=[NSTimer scheduledTimerWithTimeInterval:0.10 repeats:YES block:^(NSTimer *timer) {
+                    StudyController *controller=weakSelf;
+                    AVAudioRecorder *mic=controller.recorder;
+                    if(!mic || controller.peakSeries.count>=1250){[timer invalidate];return;}
+                    [mic updateMeters];
+                    NSInteger millis=(NSInteger)(1000.0*mic.currentTime);
+                    float db=[mic peakPowerForChannel:0];
+                    if(db>=-160 && db<=0)[controller.peakSeries addObject:@[@(millis),@((NSInteger)db)]];
+                }];
+            }
             else { [self clearAudio];[self audio:@"error" text:@"录音启动失败，请重试。"]; }
         });
     }];
+}
+- (void)endMeter:(BOOL)send {
+    [self.peakTimer invalidate];self.peakTimer=nil;
+    if(send && self.peakSeries.count)[self emit:@"voiceEnvelope" args:@[[self.peakSeries copy]]];
+    self.peakSeries=nil;
 }
 - (void)finishRecording {
     if(!self.recorder)return;
     self.recorder.delegate=nil;
     [self.recorder stop];self.recorder=nil;
     [self idleAudio];
-    if([NSFileManager.defaultManager fileExistsAtPath:self.clipURL.path]) [self audio:@"ready" text:@""];
+    BOOL ok=[NSFileManager.defaultManager fileExistsAtPath:self.clipURL.path];
+    [self endMeter:ok];
+    if(ok) [self audio:@"ready" text:@""];
     else [self audio:@"error" text:@"未能保存本次录音。"];
 }
 - (void)audioRecorderDidFinishRecording:(AVAudioRecorder *)recorder successfully:(BOOL)ok {
     if(recorder!=self.recorder)return;
+    [self endMeter:ok];
     self.recorder=nil;[self idleAudio];
     [self audio:ok?@"ready":@"error" text:ok?@"":@"录音失败，请重试。"];
 }
@@ -219,6 +243,7 @@ static NSString *JSON(id value) {
     if(player==self.player)[self stopPlay:YES];
 }
 - (void)clearAudio {
+    [self endMeter:NO];
     ++self.permissionRequest;self.waiting=NO;
     self.recorder.delegate=nil;[self.recorder stop];self.recorder=nil;
     [self stopPlay:NO];[NSFileManager.defaultManager removeItemAtURL:self.clipURL error:nil];
