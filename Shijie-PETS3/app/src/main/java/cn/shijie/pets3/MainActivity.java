@@ -29,6 +29,23 @@ public final class MainActivity extends Activity {
     private MediaRecorder recorder;
     private MediaPlayer player;
     private final Handler handler = new Handler(Looper.getMainLooper());
+    // Keep a short, in-memory peak envelope. Never include audio in the study state.
+    private org.json.JSONArray envelope;
+    private long meterStart;
+    private final Runnable meter = new Runnable() {
+        @Override public void run() {
+            if (recorder == null || envelope == null || envelope.length() >= 1250) return;
+            try {
+                int amplitude = Math.max(1, recorder.getMaxAmplitude());
+                int db = (int)Math.round(20 * Math.log10(amplitude / 32768.0));
+                long ms = android.os.SystemClock.elapsedRealtime() - meterStart;
+                envelope.put(new org.json.JSONArray().put(ms).put(db));
+                handler.postDelayed(this, 100);
+            } catch (RuntimeException unsupported) {
+                envelope = null; // Recording and replay remain available.
+            }
+        }
+    };
     private final Runnable limit = () -> finishRecording(true);
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -124,6 +141,9 @@ public final class MainActivity extends Activity {
             recorder.setAudioEncodingBitRate(96000);
             recorder.setOutputFile(clip.getAbsolutePath());
             recorder.prepare();recorder.start();
+            meterStart=android.os.SystemClock.elapsedRealtime();
+            envelope=new org.json.JSONArray();
+            handler.post(meter);
             status("recording","");handler.postDelayed(limit,120000);
         }catch(Exception e){finishRecording(false);status("error","麦克风不可用，请改用计时练习");}
     }
@@ -136,11 +156,16 @@ public final class MainActivity extends Activity {
     }
     private void finishRecording(boolean keep){
         handler.removeCallbacks(limit);
+        handler.removeCallbacks(meter);
+        org.json.JSONArray peaks=envelope;
+        envelope=null;
         if(recorder==null)return;
         boolean ok=false;
         try{recorder.stop();ok=clip.length()>0;}catch(RuntimeException ignored){}
         finally{recorder.release();recorder=null;}
         if(!keep||!ok)clip.delete();
+        if(keep && ok && peaks!=null)
+            js("window.voiceEnvelope && window.voiceEnvelope("+peaks.toString()+")");
         if(keep)status(ok?"ready":"error",ok?"":"录音过短，请重新录制");
     }
     private void stopPlayer(){if(player!=null){player.release();player=null;}}

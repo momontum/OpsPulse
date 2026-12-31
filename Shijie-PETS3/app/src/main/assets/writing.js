@@ -5,7 +5,7 @@ function cancelAI(){
  work=null;editor=null
 }
 function aiZone(){
- return '<div class="assist"><div class="between"><div><h3>AI 作文批改</h3><small>本机运行 · 原文不上传</small></div>'+button('xai-run','开始批改','primary compact')+'</div><div id="aiReport" aria-live="polite"></div></div>'
+ return '<div class="assist"><div class="between"><div><h3>AI 作文批改</h3><small>本机运行 · 原文不上传</small></div>'+button('xai-run','开始批改','primary compact')+'</div><div id="aiReport" aria-live="polite"></div>'+button('fpGrade','检查练习分 · 10 分制','small full fpGrade')+'<div id="fpScore" aria-live="polite"></div></div>'
 }
 function openEditor(title,record,keyName,assignment){
  editor={title,record,keyName,assignment};const original=record[keyName]||'';
@@ -24,6 +24,7 @@ function editMock(){
  openEditor('模拟卷 '+pad(paperIndex+1)+' · 修改稿',session,'revision',getPaper().essay)
 }
 function draftChanged(){
+ if($('fpScore'))$('fpScore').innerHTML='';
  if(work&&!work.applying){
    work=null;aiJob++;if(services&&services.cancelReview)services.cancelReview();
    if($('aiReport'))$('aiReport').innerHTML='<p class="note">原文已编辑，可重新批改。</p>';
@@ -124,7 +125,7 @@ function writingAction(a,id){
    const assignment=editor?editor.assignment:(bank[currentId]||syllabusBank[currentId]);
    if(!parts.length)return toast('请先输入至少含两个单词的英文句子');
    if(parts.length>36||wordCount(base)>350||base.length>6000)return toast('请分段批改，每次不超过 350 词、36 句');
-   work={base,parts,assignment,received:0};
+   work={base,parts,assignment,received:0};revisionReport();
    if(!services||!services.review){
     $('aiReport').innerHTML='<p>当前环境无离线模型，请在安卓版使用 AI 批改。</p>'+checks(base,assignment);return
    }

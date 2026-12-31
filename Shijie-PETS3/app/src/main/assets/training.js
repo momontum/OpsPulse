@@ -85,6 +85,7 @@ function updateExamDate(clear) {
     $('dateError').textContent = '请选择今天或之后的有效日期';
     return;
   }
+  delete data.practiceUntil;
   if (clear) delete data.examDay;
   else data.examDay = field.value;
   save();
@@ -105,7 +106,7 @@ function homeTools() {
       completedCount(paper) + '/56</span><span>' + deadline + ' 交卷</span>' + icon('right', 15),
       'resumePaper');
   }
-  return '<div class="studyTools">' +
+  return sprintEntry()+'<div class="studyTools">' +
     button('examDate', icon('flag', 16) + examTargetLabel(), 'link') +
     button('report', icon('wave', 16) + '学习报告' + icon('right', 15), 'link') +
     '</div>' + extra;
@@ -120,7 +121,7 @@ function weeklyView() {
     values.map((n, i) => '<div><strong>' + n + '</strong><div class="activityTrack"><i style="height:' +
       (100 * n / max) + '%"></i></div><small>' +
       (i === 6 ? '今天' : week[i].slice(5).replace('-', '/')) + '</small></div>').join('') +
-    '</div><small>专项单题作答、大纲整组核对、自查和有作答的模考各记 1 次。</small></section>';
+    '</div><small>专项作答、大纲核对、自查和有作答的模考各记 1 次。另计独立听写和辨音练习。</small></section>';
 }
 
 function focusRow(area) {

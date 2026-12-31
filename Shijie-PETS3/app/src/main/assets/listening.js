@@ -40,6 +40,8 @@ function beginDictation(group) {
   stopSpeech();
   dictation = {
     lines: studySentences(source), index: 0, drafts: [], checked: [],
+    refs: studySentences(source).map((_,i)=>isBank?'b.'+currentId+'.'+i:'m.'+paperIndex+'.'+group+'.'+i),
+    assist:[],played:[],notes:[],
     speed: isBank ? rate : (data.paperRate || 1)
   };
   renderDictation();
@@ -67,7 +69,7 @@ function renderDictation() {
     checked[index] = false;
     $('comparison').innerHTML = '';
   };
-  if (checked[index]) compareLine(checked[index]);
+  if (checked[index]) compareLine(checked[index],true);
 }
 
 function tokens(line) {
@@ -100,10 +102,10 @@ function lineMatch(reference, typed) {
   return {missing, extra};
 }
 
-function compareLine(mode) {
+function compareLine(mode,restoring=false) {
   const {index, lines, drafts, checked} = dictation;
   const text = lines[index];
-  let note = '';
+  let note = '',correct=false;
   if (mode === 'check') {
     const typed = drafts[index] || '';
     if (!tokens(typed).length) {
@@ -111,10 +113,14 @@ function compareLine(mode) {
       return;
     }
     const {missing, extra} = lineMatch(text, typed);
-    if (!missing.length && !extra.length) note = '<b>单词和顺序都正确</b>';
+    correct=!missing.length&&!extra.length;
+    if (correct) note = '<b>单词和顺序都正确</b>';
     if (missing.length) note += '<p>再听这些词　' + enc(missing.join(' · ')) + '</p>';
     if (extra.length) note += '<p>核对你的用词　' + enc(extra.join(' · ')) + '</p>';
   }
+  if(!restoring)dictation.notes[index]=saveListen(correct,mode==='show');
+  if(!correct&&mode==='check')note+=button('lineFocus','慢听漏词附近','link');
+  note+='<p class="fpHint">'+enc(dictation.notes[index])+'</p>';
   checked[index] = mode;
   $('comparison').innerHTML = '<div class="heardResult"><small>原句</small><p lang="en">' +
     enc(text) + '</p>' + note + '</div>';
@@ -122,6 +128,7 @@ function compareLine(mode) {
 
 function lineAction(action, id) {
   if (!dictation) return;
+  if (action === 'lineFocus')return listenFocus();
   if (action === 'lineCheck') return compareLine('check');
   if (action === 'lineShow') return compareLine('show');
   if (action === 'lineMove') {
@@ -136,5 +143,6 @@ function lineAction(action, id) {
     dictation.speed = nextSpeed(dictation.speed);
     document.querySelector('.dictation .speed').textContent = dictation.speed + '×';
   }
+  dictation.played[dictation.index]=true;
   say(dictation.lines[dictation.index], dictation.speed);
 }
