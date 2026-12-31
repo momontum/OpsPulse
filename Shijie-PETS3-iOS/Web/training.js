@@ -143,7 +143,7 @@ function trainingReport() {
   return head('学习报告') + weeklyView() + sub(title, '<small>累计正确率</small>') +
     levelSwitch() + '<section class="white focusRows">' + areas.map(focusRow).join('') + '</section>' +
     '<p class="note">点击一行开始练习。先练错题和到期题，再补新题。正确率按该阶段专项答题次数计算。</p>' +
-    syllabusReport() + examHistory();
+    coachTile() + syllabusReport() + examHistory();
 }
 
 function examHistory() {

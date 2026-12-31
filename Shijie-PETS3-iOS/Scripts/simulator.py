@@ -39,7 +39,7 @@ def check(family,runtime):
         if not result.is_file():
             raise TimeoutError(f'{family} did not produce a startup result after two launches')
         actual=json.loads(result.read_text())
-        if actual!=[True,True,605,6,19,True,81,3,True,True]: raise AssertionError(actual)
+        if actual!=[True,True,605,6,19,True,81,3,True,True,60,True]: raise AssertionError(actual)
         print(family,types[0]['name'],actual,flush=True)
         time.sleep(1)
         ctl('io',dev,'screenshot',root/'build'/f'{family}.png')

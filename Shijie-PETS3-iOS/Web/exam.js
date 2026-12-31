@@ -142,7 +142,7 @@ function summary(){
  }).join('');
  workPage('summary',head(paperName(paperIndex)+' · 复盘')+
  '<div class="results white"><h3>'+(session.submitted===session.deadline?'时间到，已交卷':'客观题答对')+'</h3><div class="count">'+(l+r)+' <small>/ 55</small></div><p>听力 '+l+'/25　阅读 '+r+'/30　写作 '+wordCount(session.text)+' 词</p><small>用时 '+Math.ceil((session.submitted-session.start)/60000)+' 分钟'+(Object.keys(session.revealed).length?' · 使用过听力原文辅助':'')+' · 正确数不折算官方分数</small>'+button('xeditmock','AI 作文批改'+icon('arr',18),'primary full')+'</div>'+
- '<details class="white solution"><summary>查看交卷原文与参考范文</summary>'+chartHTML(t.essay)+'<p>'+enc(t.essay.prompt)+'</p><h3>交卷原文</h3><p>'+enc(session.text||'未作答')+'</p><h3>参考范文</h3><p>'+enc(t.essay.model)+'</p></details>'+paperBreakdown()+sub('逐题解析')+rows+button('xagain','再做一遍','small full'))
+ '<details class="white solution"><summary>查看交卷原文与参考范文</summary>'+chartHTML(t.essay)+'<p>'+enc(t.essay.prompt)+'</p><h3>交卷原文</h3><p>'+enc(session.text||'未作答')+'</p><h3>参考范文</h3><p>'+enc(t.essay.model)+'</p></details>'+paperBreakdown()+coachTile()+sub('逐题解析')+rows+button('xagain','再做一遍','small full'))
 }
 // Review only. Keep the submitted answers, deadline and first score intact.
 let redo=null;
