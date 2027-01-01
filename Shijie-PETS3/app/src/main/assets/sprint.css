@@ -1,0 +1,47 @@
+.fpStrip,.fpChoices,.fpLine,.fpBars{display:flex;align-items:center}
+.fpStrip{justify-content:space-between;background:#e4f3ef;border-radius:14px;padding:0 12px;gap:5px;margin:12px 0}
+.fpStrip .link{min-height:44px;color:#095d54;font-size:13px}
+.fpStrip+.studyTools{margin-top:-6px}
+.fpStrip+.levels{margin-top:13px}
+.fpHero,.fpBlock,.fpScore{padding:16px 17px;margin:12px 0}
+.fpHero{background:linear-gradient(125deg,#154547,#006e62);color:white;border-radius:20px}
+.fpHero h2{margin:4px 0}
+.fpHero p{font-size:14px;color:#f4fffa}
+.fpHero small{color:#d1f7ee}
+.fpHero .bar{margin-top:13px;background:#ffffff33}
+.fpHero .bar i{background:#a0ffdc}
+.fpHero .primary{margin-top:15px;background:#e0fff4;color:#175c52}
+.fpHero .plain{color:white;margin:6px auto 0;min-height:40px}
+.fpTasks button{display:flex;text-align:left;gap:11px;width:100%;min-height:72px;padding:13px;margin-top:11px}
+.fpDot{display:grid;place-items:center;width:32px;height:32px;border-radius:11px;background:#e9f0ff;color:#30528a}
+.fpDot.fpOk,.fpDay.fpDone,.fpChoices button.fpCorrect{color:#13634e;background:#ccf5df}
+.fpTasks small,.fpExtras small,.fpGrid small{display:block;font-size:12px;margin-top:4px;line-height:1.5}
+.fpExtras,.fpGrid{display:grid;gap:7px}
+.fpExtras{grid-template-columns:repeat(3,minmax(0,1fr));padding:14px 3px}
+.fpExtras button,.fpDay{display:block;padding:4px 0;font-size:14px}
+.fpExtras button+button{border-left:1px solid var(--line)}
+.fpGrid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.fpDay{min-height:56px;background:white;border-radius:13px;border:1px solid #e3ebe9}
+.fpDay.fpMock{color:#884111;background:#fff0d9}
+.fpDay.fpNow,.fpDay.fpNow small{background:#006e63;color:white}
+.fpDay.fpDone.fpNow{box-shadow:inset 0 0 0 3px #75dbae}
+.fpGrade{margin-top:12px}
+.fpBlock p,.fpScore p,#voiceNotes p{font-size:14px;margin:8px 0;color:#365354;line-height:1.65}
+.fpBlock [lang=en]{font-size:18px;color:var(--ink)}
+.fpChoices{gap:10px;flex-wrap:wrap;margin:13px 0}
+.fpChoices .small{flex:1;min-height:46px;font-size:16px}
+.fpSound [data-act=watch],.fpSound [data-act=reset]{display:none}
+.fpScore,#voiceNotes:not(:empty){background:#edf6f3;border-radius:15px;padding:14px;text-align:left;margin:12px 7px}
+.fpScore{margin:12px 0 0}
+.fpScore summary{font-size:14px;color:var(--jade);cursor:pointer}
+.fpScore details div{margin:10px 0}
+.fpScore small,.fpBlock small,#voiceNotes small{display:block;color:#456565;line-height:1.6}
+.fpScore>small{margin-top:10px}
+.fpBars{height:45px;justify-content:space-between;margin:12px 0}
+.fpBars i{background:#148477;width:2%;border-radius:8px}
+.fpLine{width:100%;padding:12px 0;text-align:left;min-height:52px;border-bottom:1px solid var(--line);font-size:14px}
+.fpHint:empty{display:none}
+.fpHint{color:#0c745e}
+.legacy .fpChoices button+button,.legacy .fpTasks .grow{margin-left:8px}
+@media(max-width:355px){.fpStrip{padding:0 8px}.fpStrip .link{font-size:12px}.fpStrip svg{display:none}.fpExtras button{font-size:13px}.fpScore .between{flex-wrap:wrap}}
+@media(min-width:700px){.fpPage,.fpSound{max-width:690px;margin:auto}.fpGrid{grid-template-columns:repeat(10,minmax(0,1fr))}.fpStrip .link{font-size:15px}.fpHero{padding:23px}.fpStrip{padding:0 16px}}
