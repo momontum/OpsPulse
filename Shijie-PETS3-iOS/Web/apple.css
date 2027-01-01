@@ -1,0 +1,107 @@
+/* UIKit pins the web surface inside the safe area, including the keyboard. */
+:root{color-scheme:light;-webkit-text-size-adjust:100%}
+body,html{max-width:none;margin:0;background:var(--bg);box-shadow:none;min-height:100%}
+button,summary{-webkit-user-select:none;user-select:none;touch-action:manipulation}
+input,select,textarea{font-size:16px}
+button,summary,select{-webkit-tap-highlight-color:rgba(0,125,112,.08)}
+nav,.examFooter{padding-bottom:9px}
+nav button{width:20%}
+button.link,.bankSelect,.pastPick>button,.answerGrid>button{min-height:40px}
+.shortcuts button{min-height:36px}
+.shortcuts{padding:8px 0}
+.panel h2{line-height:1.48}
+.sheet{max-height:88dvh}
+.sheet input[type=number]{font-size:16px}
+#pageImage{max-height:55dvh}
+#pageImage img{height:auto}
+.response,.readerGrid>*,.editorGrid>*,.studyGrid>*{min-width:0}
+.cardPane .sub{margin-top:12px}
+.editorGrid .assist{margin-top:16px}
+.answerGrid button{min-width:0}
+#pastCard .answerGrid{overscroll-behavior-y:auto}
+.examBody textarea.blankInput{white-space:pre;min-height:48px}
+.examHeader,.examFooter{font-size:15px}
+.examPage.paper .examBody{padding-bottom:95px}
+@media(min-width:700px){
+ main{max-width:760px;padding:12px 32px 108px}
+ main.dashboard,main.examHub,main.paper,main.archiveSheet,main.editor,main.study:has(.readQuestion){max-width:1180px}
+ nav,.examFooter{width:calc(100% - 52px);max-width:680px;bottom:12px;padding:6px 14px;background:#fffffff7;box-shadow:0 5px 30px #163a3317,0 0 0 1px #e0ebe8;border-radius:24px}
+ nav button{font-size:12px}
+ nav button.current{background:#e5f6f0;border-radius:18px}
+ .dashboard{display:grid;grid-template-columns:minmax(0,1.33fr) minmax(0,1fr);grid-template-areas:"brand brand" "level level" "hero wordHeading" "hero word" "links syllabus" "helpers helpers" "skills skills" "tile tile";column-gap:22px;align-items:stretch}
+ .dashboard>header{grid-area:brand;height:86px}
+ .dashboard>.levels{grid-area:level;margin-bottom:22px}
+ .dashboard>.hero{grid-area:hero;padding:26px 0 24px 24px;min-height:238px}
+ .dashboard>.shortcuts{grid-area:links}
+ .dashboard>.shortcuts button{font-size:14px}
+ .dashboard>.sub{grid-area:skills}
+ .dashboard>.tiles{grid-area:tile;gap:16px}
+ .dashboard>.sub:has(+ .word){grid-area:wordHeading;margin-top:0}
+ .dashboard>.word{grid-area:word;min-width:0;padding:18px}
+ .word strong{font-size:27px}
+ .word .english{font-size:17px;line-height:1.7}
+ .word p,.word summary{font-size:15px}
+ .tile{min-height:122px}
+ .tile .art{width:74px}
+ .tile h3{font-size:19px}
+ .levels button{line-height:42px}
+ .sheet{top:50%;transform:translate(-50%,-50%);bottom:auto;border-radius:24px;max-height:83dvh;padding:24px}
+ .examFooter{padding:10px 20px}
+ .examFooter button{font-size:15px}
+ .examHub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+ .examHub>:not(.paperCard){grid-column:1/-1}
+ .portal{gap:20px}
+ .portal button{padding:21px}
+ .portal .art{float:right;margin:0 0 0 10px;width:60px;height:60px}
+ .paperCard{margin-top:0}
+ .paperCard p{line-height:1.8}
+ .readQuestion,.studyGrid,.readerGrid,.editorGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+ .readQuestion>h3{grid-column:1/-1}
+ .readQuestion .passage,.studyGrid>.passage,.studyGrid>.audio,.studyGrid>section:first-child,.paperPane,.editorGrid>section:first-child{position:sticky;top:12px;max-height:calc(100dvh - 40px);overflow:auto;overscroll-behavior:contain}
+ .readQuestion>.passage,.studyGrid>.passage{font-size:17px;line-height:1.85;margin:0;padding:22px}
+ .readQuestion .prompt,.cardPane .sub,.studyGrid .chart,.editorGrid .assist{margin-top:0}
+ .studyGrid>.passage,.studyGrid>.audio,.studyGrid>section:first-child{top:74px;max-height:calc(100dvh - 174px)}
+ .examQ:first-child{padding-top:0}
+ .readerGrid{grid-template-columns:minmax(0,1.4fr) minmax(275px,1fr)}
+ .readerGrid .note{padding:7px 0}
+ #pageImage{max-height:calc(100dvh - 260px)}
+ #pastCard .answerGrid{max-height:33dvh}
+ .editorGrid #draft,.studyGrid #examDraft{min-height:48dvh}
+ .editorGrid>section:first-child{padding:2px}
+ .studyGrid #examDraft{margin-top:0}
+ .editorGrid>section:last-child{padding-top:4px}
+ .examPage.editor{padding-bottom:70px}
+ .row,.question .option{min-height:68px}
+ .examHeader{height:64px}
+}
+@media(min-width:1000px){
+ .dashboard{padding:12px 45px 108px;grid-template-columns:minmax(0,1.43fr) minmax(0,1fr);column-gap:28px}
+ .dashboard>.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .dashboard>.hero{min-height:258px;padding:32px 0 32px 30px}
+ .tile .art{width:64px}
+ .tile{padding:18px}
+ .dashboard>.word{padding:25px}
+ .word p{margin-top:12px}
+ .studyGrid,.readerGrid,.readQuestion,.editorGrid{gap:32px}
+ .readQuestion>.passage,.studyGrid>.passage{font-size:18px;line-height:1.94}
+ .editorGrid #draft,.studyGrid #examDraft{min-height:53dvh}
+ .examPage>.head{height:78px}
+}
+@media(max-height:480px) and (min-width:700px){
+ .readQuestion>.passage,.studyGrid>.passage,.studyGrid>.audio,.studyGrid>section:first-child,.paperPane,.editorGrid>section:first-child{position:static;max-height:none}
+ .examHeader{position:static}
+ nav,.examFooter{bottom:0;padding:4px 12px}
+ .examFooter button{font-size:13px}
+}
+@media(max-width:365px){.tiles .art{max-width:35%}.tile{padding-left:11px}.tile h3{font-size:14px}.tile p{font-size:11px}.levels button{gap:5px}.examFooter button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(min-width:700px) and (min-height:520px){.studyGrid>.passage,.studyGrid>.audio,.studyGrid>section:first-child{max-height:calc(100dvh - 248px)}.dashboard .hero .progress .bar{flex-basis:92px}}
+@media(min-width:700px) and (max-width:800px){.dashboard .hero h1{font-size:26px}.dashboard .hero p{font-size:14px}.dashboard .hero{padding-left:19px}.dashboard .hero .progress .bar{flex-basis:78px}}
+
+@media(min-width:700px){
+  .dashboard>.syTile{grid-area:syllabus;margin-top:14px}
+  .dashboard>.shortcuts{margin-top:14px;align-self:stretch}
+  .dashboard>.studyToolsWrap{grid-area:helpers}
+  main.syStudy{max-width:1100px}
+  main.syStudy:has(#draft),main.syStudy:has(#record){max-width:780px}
+}

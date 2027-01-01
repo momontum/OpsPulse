@@ -1,0 +1,51 @@
+.shortcuts{padding:11px 0;display:flex;margin-top:14px;justify-content:space-between}
+.shortcuts button{width:33.33%;min-height:29px;gap:5px;font-size:13px}.shortcuts svg,.examHeader svg,.docIcon{color:var(--jade)}.shortcuts button+button{border-left:1px solid var(--line)}
+.portal{display:grid;grid-template-columns:1fr 1fr;gap:12px}.portal button{display:block;padding:16px 13px;text-align:left;border-radius:18px}.portal .art{width:46px;height:46px;margin-bottom:9px}.portal p,.paperCard p,.pdfMessage p{font-size:13px;font-weight:450;color:#4d6564;margin:5px 0}
+.paperCard{padding:18px;margin:13px 0}.tagline{font-size:12px;letter-spacing:1.3px;color:var(--jade);font-weight:760}.paperCard h2{margin:6px 0}.paperCard .full{min-height:43px;margin-top:12px}.paperCard .bar{margin:12px 0 3px}.paperCard details{margin-top:12px}
+.examHeader,.examFooter{display:flex;align-items:center;background:var(--bg);z-index:3}.examHeader{position:sticky;top:0;height:58px;border-bottom:1px solid var(--line);margin-left:-8px}.examHeader b{margin:0 5px 0 8px;font-variant-numeric:tabular-nums;color:var(--jade)}.examHeader .urgent{color:#b84926}
+.examFooter{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:590px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -6px 20px #15261e0d;justify-content:space-between}.examFooter button{font-size:13px}.examFooter button:disabled{opacity:.4}.examBody{padding:21px 0 77px}.examBody .eyebrow{margin-bottom:6px}.examBody .audio{padding-bottom:8px}.examBody .note{padding:10px 0 4px}.examBody textarea{min-height:285px}
+.examQ{padding:14px 0 17px;border-bottom:1px solid #d8e5e1;scroll-margin-top:62px}.examQ .option{font-size:15px;min-height:48px;padding:10px 11px;margin-top:8px}.examQ .option span{height:26px;width:26px;font-size:13px}.examQ .flex b{font-size:16px;line-height:1.55}
+.dup>small{color:#ae5816}.dup .bankSelect{border-color:#f09935}.blank,.wordpool b{color:var(--jade)}.wordpool{padding:12px 16px;font-size:13px;color:var(--muted)}.bankSelect,.blankInput{background:#fff;color:var(--ink);border-radius:13px;border:1px solid #c7d9d4;font:inherit;font-size:16px;height:47px;width:100%;padding:0 12px;margin:6px 0}.blankInput{accent-color:auto}
+.answerGrid,.pastPick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:12px 0 17px}.answerGrid button,.pastPick button{position:relative;border-radius:10px;background:#eef3f2;color:#486663;font-size:13px;min-height:38px;border:1.5px solid transparent}.answerGrid .filled,.pastPick .filled,.answerGrid .ok{color:#016956;background:#d8f5e9}.answerGrid .bad{color:#993723;background:#ffebe4}.answerGrid .cursor{border-color:var(--jade)}.flagged:after{content:"";position:absolute;right:3px;top:3px;width:7px;height:7px;background:#fb9145;border-radius:50%}
+.chart{padding:17px;margin:14px 0}.chart p{font-size:13px;color:var(--muted);margin:6px 0 12px}.chart p b{display:inline-block;width:10px;height:10px;background:#98d8cd;border-radius:3px;margin-right:5px}.chart p b+b{background:#127f72}.chartRow{display:flex;align-items:center;font-size:13px;margin:9px 0}.chartRow span{width:62px}.chartRow>div{flex:1}.chartRow i{display:inline-block;vertical-align:middle;height:11px;background:#98d8cd;border-radius:0 5px 5px 0;margin-right:7px}.chartRow div+div>i{background:#127f72}
+.solution article.passage{padding:13px;background:var(--bg);font-size:15px}.explain{border-top:1px solid var(--line);margin:12px 0;padding-top:5px}.explain p{margin:6px 0}.solution h3{margin:17px 0 5px}
+.docIcon{display:flex;border-radius:12px;background:var(--pale);align-items:center;justify-content:center;width:42px;height:45px}
+.pdf{margin:13px 0}.pdfBar{padding:4px 13px;border-top:1px solid var(--line)}#pageImage{overflow:auto;max-height:54vh;min-height:150px;overscroll-behavior:contain}#pageImage img{display:block;max-width:none}.pdfMessage{padding:30px 14px;text-align:center;color:var(--jade)}.pdfMessage .link{margin-left:8px}.pdfMessage p{margin:12px 0}
+#pastCard{padding:9px 14px 0}.pastPick{grid-template-columns:repeat(5,minmax(0,1fr));margin:8px 0}#pastCard .answerGrid{grid-template-columns:repeat(5,1fr);max-height:215px;overflow:auto}#pastCard .answerGrid button{min-height:43px;flex-direction:column;gap:0}#pastCard small{font-size:12px}#pastNotes{min-height:130px}
+.assist{border-radius:17px;padding:16px;margin:17px 0;background:linear-gradient(115deg,#def3ed,#ecf6e8)}.assist small{display:block;margin-top:4px}.assist .compact{padding:9px 13px}.assist p{font-size:14px;margin-top:10px}.assist .link{font-size:14px;min-height:36px}.assist #aiReport>h3{margin-top:19px}
+.suggest,.writingTips{background:#fff;border-radius:14px;margin-top:14px;padding:12px 14px}.suggest p{font-size:16px;white-space:pre-wrap;line-height:1.55}.suggest small{margin:10px 0 2px}.before mark,.after mark{border-radius:4px;padding:1px 0}.before mark{background:#ffe1d7;color:#9d361b}.after mark{background:#d7f6e6;color:#00634b}.writingTips p{color:#3b6159}.writingTips h3{font-size:15px}
+.legacy .shortcuts svg,.legacy .examFooter svg{margin-right:5px}.examPage .note{line-height:1.6}
+@media(max-width:365px){.shortcuts button{font-size:12px}.shortcuts svg{width:16px;height:16px}.examFooter{padding-left:7px;padding-right:7px}.examFooter button{gap:2px;font-size:12px}.examFooter .compact{padding:8px 10px}.portal button{padding:14px 12px}.portal p{font-size:11px}.assist{padding:13px}.assist small{font-size:11.5px}.assist .compact{padding:9px}.paperCard{padding:14px}}
+
+input.blankInput{line-height:normal;appearance:none;-webkit-appearance:none}
+.examBody textarea.blankInput{min-height:47px;line-height:23px;padding:11px 12px;resize:none;display:block;overflow:hidden;white-space:pre}
+
+.g{background:#fff1dc;color:#945213}
+.filterbar,.bankModes,.listhead{display:flex;align-items:center;margin-top:14px}
+.filterbar input,.filterbar select{min-width:0;background:#fff;border:1px solid #d9e7e5;border-radius:14px;padding:11px 10px;color:#173933;font:inherit;font-size:16px;height:46px}
+.filterbar input{flex:1;width:0;height:auto;min-height:46px}
+.filterbar select{margin-left:8px;max-width:43%;font-size:14px}
+.bankModes{background:#e8f0ee;padding:4px;border-radius:15px}
+.bankModes button{flex:1;font-size:14px;padding:10px 0;color:#536961;border-radius:12px;min-height:40px}
+.bankModes .chosen{background:white;color:#006d60;box-shadow:0 1px 4px #18473d19;font-weight:700}
+.listhead{margin-bottom:12px;min-height:42px}
+.listhead b{font-size:15px}.listhead button{font-size:14px}
+.noMatch{padding:20px 14px;font-size:14px;text-align:center}
+.sprintIntro{background:#123f3a;color:#fff;padding:19px 18px;border-radius:21px;margin-top:18px;text-align:left}
+.sprintIntro p{color:#d5ebe5;font-size:13px;line-height:1.7;margin:7px 0 0}
+.sprintIntro h2{font-size:20px;letter-spacing:.3px}
+.sprintIntro .link{color:#f8dca0;flex-shrink:0}
+.sprint{border:1px solid #cfe9e2}
+.sprint .tagline{background:#e0f4ec;letter-spacing:.3px;border-radius:8px;padding:5px 9px}
+.paperCard .focus{color:#157666;font-size:13px;font-weight:600}
+.paperCard h2{line-height:1.5}
+#bankList .row h3,.word strong,.question .big,.examPage h2{overflow-wrap:anywhere}
+.question .big{font-size:clamp(22px,7vw,32px)}
+.redoWrap{padding:12px 0 60px}
+.redoWrap .passage{padding:16px}
+.redoWrap .option{font-size:16px}
+.redoWrap .action{padding:12px 0}
+.redoWrap textarea{min-height:52px}
+.redoWrap .feedback{line-height:1.7}
+@media(max-width:365px){.sprintIntro h2{font-size:17px}.paperCard h2{font-size:18px}.filterbar input{font-size:14px}.bankModes button{font-size:13px}.word strong{font-size:19px}}
+@media(min-width:700px){.examHub .bankModes{max-width:570px;width:100%;margin:0 auto 18px}.examHub .sprintIntro{padding:22px 24px}.examHub .paperCard{margin:0 0 18px}.examPage.redo{max-width:760px}.word strong{font-size:clamp(19px,2.7vw,27px)}}

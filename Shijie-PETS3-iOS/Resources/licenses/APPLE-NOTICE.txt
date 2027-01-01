@@ -1,0 +1,4 @@
+Shijie for iPhone and iPad 1.1.1
+This target links the iOS static XCFramework from Microsoft's Microsoft.ML.OnnxRuntime 1.20.0 NuGet package. The supported targets are iOS and iOS Simulator. See mit.txt and ThirdPartyNotices.txt.
+https://www.nuget.org/packages/Microsoft.ML.OnnxRuntime/1.20.0
+Model checkpoints, tokenizer source and attribution are described in NOTICE.txt and Scripts/restore.py.

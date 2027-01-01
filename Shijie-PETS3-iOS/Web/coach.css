@@ -1,0 +1,54 @@
+.ctTile{display:flex;text-align:left;margin-top:12px;width:100%;padding:12px 13px;gap:10px;background:linear-gradient(110deg,#fff 36%,#edf3ff);min-height:64px}
+.ctBadge{display:grid;place-items:center;width:37px;height:37px;border-radius:13px;background:#e8eeff;color:#405fa7}
+.ctTile small{display:block;line-height:1.6;margin-top:3px}
+.ctTile .between span,.ctLabel{font-size:13px;color:#3c5997;font-weight:670}
+.ctHub,.ctQuiz{max-width:670px;margin:auto}
+.ctLead{padding:19px;border-radius:20px;color:#f9fffc;background:linear-gradient(125deg,#114448,#006c61)}
+.ctLead>div{font-size:12px;font-weight:660;letter-spacing:1.3px;color:#acded4}
+.ctLead h2{font-size:22px;margin:7px 0 4px}
+.ctLead p,.ctBox p,.ctHelp p,.ctFeedback p{font-size:14px;line-height:1.65}
+.ctLead .primary{background:#e2fff5;color:#135652;margin-top:16px}
+.ctBox{padding:15px;margin:14px 0}
+.ctTally{display:grid;grid-template-columns:repeat(3,1fr);margin:14px -5px}
+.ctTally div{text-align:center;font-size:12px;color:#485f60}
+.ctTally div+div{border-left:1px solid var(--line)}
+.ctTally strong{display:block;font-size:23px;color:var(--ink)}
+.ctTally div:first-child strong{color:var(--jade)}
+.ctBox p,.ctHelp p{font-size:13px;color:#496364;margin:6px 0}
+.ctBox p[lang=en],.ctFeedback p[lang=en]{font-size:16px;color:var(--ink)}
+.ctRows{margin:0;padding:0 14px}
+.ctRows details{padding:12px 0}
+.ctRows details+details{border-top:1px solid var(--line)}
+.ctRows small{display:block;margin-top:3px;font-weight:400;color:#526769}
+.ctRows summary svg{float:right;margin-top:5px;color:var(--jade)}
+.ctRows summary{list-style:none}
+.ctRows summary::-webkit-details-marker{display:none}
+.ctRows [open] summary svg{transform:rotate(180deg)}
+.ctRows em{color:#8d481c;font-size:12px;font-weight:600;font-style:normal;margin-left:9px;background:#fff1df;border-radius:6px;padding:2px 6px}
+.ctRows summary,.ctHelp summary{cursor:pointer;color:var(--ink);font-size:15px}
+.ctRows .between{margin-top:10px;min-height:38px}
+.ctRows+.note+.sub{margin-top:4px}
+.ctMore{display:grid;grid-template-columns:1fr 1fr;padding:4px 0}
+.ctMore button{min-height:45px;justify-content:center}
+.ctHelp{padding:8px 4px 24px}
+.ctLabel{margin:18px 0 12px}
+.ctTask h3,.ctQuiz .ctBox h3{font-size:18px;line-height:1.5;margin:15px 0}
+.ctTask article,.ctAudio{padding:15px;background:#fff;border-radius:16px;line-height:1.65;font-size:16.5px}
+.ctAudio p{margin-top:12px}
+.ctOption,#ctWord{display:flex;width:100%;min-height:52px;padding:12px;margin:10px 0;text-align:left;justify-content:flex-start;border:1.5px solid var(--line);border-radius:15px;background:white;font-size:16px;font-weight:500;line-height:1.5}
+.ctOption i{font-style:normal;display:grid;place-items:center;flex:none;width:27px;height:27px;border-radius:9px;font-size:14px;font-weight:650;background:#eaf0ef;margin-right:6px}
+.ctOption.selected{color:#294d94;background:#eff5ff;border-color:#5179bd}
+.ctOption.selected i,.ctOn.small{background:#365a99;color:#fff}
+.ctOption.ctRight{border-color:var(--jade);background:var(--pale);color:#005e55}
+.ctCheck{margin:20px 0}
+.ctCheck .primary{width:57%}
+.ctFeedback{border-radius:16px;background:#e4f5ec;color:#175440;padding:15px;margin:13px 0;scroll-margin-top:14px}
+.ctFeedback.ctMiss{color:#794315;background:#fff1df}
+.ctFeedback p{margin:7px 0;color:inherit}
+.ctFeedback small{color:inherit;font-weight:600}
+.legacy .ctBadge,.legacy .ctTile .grow{margin-right:8px}
+@media(min-width:700px){
+ .dashboard>.ctTile{grid-area:coach}
+ .dashboard{grid-template-areas:"brand brand" "level level" "hero wordHeading" "hero word" "coach coach" "links syllabus" "helpers helpers" "skills skills" "tile tile"}
+ .ctQuiz .ctTask article{font-size:18px;padding:22px}
+}

@@ -1,0 +1,56 @@
+name: Shijie iPhone and iPad
+on:
+  push:
+    branches: ['feature/shijie-pets3-ios']
+    paths: ['Shijie-PETS3-iOS/**', '.github/workflows/shijie-ios.yml']
+  workflow_dispatch:
+concurrency:
+  group: shijie-ios-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  ios:
+    runs-on: macos-26-intel
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: Shijie-PETS3-iOS
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Restore verified resources
+        run: |
+          xcodebuild -version
+          xcrun simctl list runtimes
+          python3 Scripts/restore.py
+          node Tests/check_bank.js
+      - name: Build universal Apple application without signing credentials
+        run: |
+          OFFLINE=1 bash Scripts/build.sh simulator
+          OFFLINE=1 bash Scripts/build.sh device
+          ditto -c -k --keepParent build/Derived/Build/Products/Debug-iphonesimulator/Shijie.app build/Shijie-Simulator.zip
+          mkdir -p build/Payload
+          ditto build/Derived/Build/Products/Release-iphoneos/Shijie.app build/Payload/Shijie.app
+          ditto -c -k --keepParent build/Payload build/Shijie-unsigned.ipa
+      - name: Archive unsigned device build for local signing
+        uses: actions/upload-artifact@v4
+        with:
+          name: Shijie-iOS-unsigned
+          path: Shijie-PETS3-iOS/build/Shijie-unsigned.ipa
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Start on iPhone and iPad simulators
+        run: python3 Scripts/simulator.py
+      - name: Upload simulator build and previews
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Shijie-iOS-Simulator
+          path: |
+            Shijie-PETS3-iOS/build/Shijie-Simulator.zip
+            Shijie-PETS3-iOS/build/*.png
+          if-no-files-found: warn
+          retention-days: 7
